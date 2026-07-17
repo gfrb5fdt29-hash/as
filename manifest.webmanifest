@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Csalásvédelmi projekt",
+  "short_name": "Csalásvédelem",
+  "description": "A magyar csalásellenőrző webszolgáltatás teljes, offline projektbemutatója és dokumentációja.",
+  "lang": "hu",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f7fb",
+  "theme_color": "#176b5b",
+  "categories": ["education", "productivity", "security"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dokumentumtár",
+      "short_name": "Dokumentumok",
+      "url": "./library.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+

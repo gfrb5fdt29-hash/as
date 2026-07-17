@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Kockázati nyilvántartás – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Kockázati nyilvántartás · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/24-risk-register.md</span></div>
+<h1 id="kockazati-nyilvantartas">Kockázati nyilvántartás</h1>
+<p>Skála: valószínűség (V) és hatás (H) 1–5; score = V×H. 15–25 kritikus, 10–14 magas, 5–9 közepes, 1–4 alacsony.</p>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kockázat</th>
+<th align="right">V</th>
+<th align="right">H</th>
+<th>Szint</th>
+<th>Megelőzés / trigger / owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R01</td>
+<td>hamis negatív biztonságérzetet ad</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>tiltott „safe”, uncertainty, FN review; quality owner</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>user URL aktív lekérése/SSRF</td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td>magas</td>
+<td>no-fetch invariáns, egress deny, PoC/pentest; tech owner</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>érzékeny üzenet/token logba vagy providerhez jut</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>memory-only, redaktor, canary, DPIA; privacy owner</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>téves hivatalos domain/reputációs címke</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>two-person review, evidence, expiry, rollback; data steward</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>külső API licenc tiltja a használatot</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>adapter legal gate, ToS registry; legal owner</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>API kiesés vagy költség-DoS</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>kritikus</td>
+<td>fallback, cache, cap, kill switch; ops</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>AI hallucination/prompt injection</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>AI optional, no tools, schema/evidence IDs; AI owner</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>MVP túl széles, csúszik</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>kritikus</td>
+<td>scope gate, közösségi/AI halasztható; product</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>idősek nem értik vagy nem tudják használni</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>co-design, WCAG, usability exit; UX owner</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>admin vagy supply-chain compromise</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>MFA, RBAC, SBOM, pinning, audit; security</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>közösségi minták rágalmazási/abuse kárt okoznak</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>karantén, nincs auto-score, notice/review; moderation/legal</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>kampány alulfinanszíroz vagy túlígér</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td>kritikus</td>
+<td>G4 előfeltétel, driver budget, 20% tartalék; owner/accountant</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>egy szponzor befolyása/függőség</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>&lt;35% cél, public policy, scoring firewall; board</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>jogi személy/adó/GDPR döntés késik</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>kritikus</td>
+<td>korai expert booking és decision deadline; service owner</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>domain/riasztásadat elavul</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td>magas</td>
+<td>expiry, reverify SLA, stale no-credit; data steward</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>túl sok support/moderáció 1–2 főnek</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td>magas</td>
+<td>scope/queue, makrók, bejelentés cap; ops</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>vendor lock-in vagy EU-régió eltérés</td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td>közepes</td>
+<td>container, adapters, DPA/region proof; architect</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>mérőszám torz, kis dataset túl optimista</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>kritikus</td>
+<td>confidence interval, frozen set, external review; quality</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>reputációs szolgáltató false positive</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>provenance, conflict, verified appeal; data/security</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>alapító kulcsember kiesik</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td>magas</td>
+<td>runbook, second reviewer, escrowed access; governance</td>
+</tr>
+</tbody></table></div>
+<h2 id="review">Review</h2>
+<p>Havonta és minden incidens/release előtt. Kritikus kockázat csak név szerinti ownerrel, következő akcióval és dátummal maradhat nyitva. A score nem helyettesíti a kvalitatív döntést; R01/R03/R04/R09 blokkoló akkor is, ha becslése később csökken.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#review">Review</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

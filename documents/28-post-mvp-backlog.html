@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="MVP utáni funkciók tételes értékelése – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>MVP utáni funkciók tételes értékelése · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/28-post-mvp-backlog.md</span></div>
+<h1 id="mvp-utani-funkciok-teteles-ertekelese">MVP utáni funkciók tételes értékelése</h1>
+<p>Skála: fejlesztés/üzemeltetés <code>S</code> (kicsi), <code>M</code> (közepes), <code>L</code> (nagy), <code>XL</code> (külön program). A becslés relatív és discovery után újraszámolandó. Egyetlen funkció sem kerül automatikusan az MVP-be.</p>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Funkció</th>
+<th>Felhasználói haszon</th>
+<th>Biztonság / privacy</th>
+<th>Fejlesztés / üzem</th>
+<th>Jogi következmény</th>
+<th>Prioritás és legkorábbi idő</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>képernyőkép-elemzés</td>
+<td>vizuális SMS/app/email is vizsgálható</td>
+<td>EXIF, arc/név/adat; multimodális prompt injection</td>
+<td>M / M</td>
+<td>DPIA, AI/DPA, képmás/adat</td>
+<td>P1 discovery, stabil MVP +3 hó</td>
+</tr>
+<tr>
+<td>e-mail fejléc</td>
+<td>SPF/DKIM/DMARC és útvonaljel</td>
+<td>teljes header PII/IP; parser attack</td>
+<td>M / S</td>
+<td>kommunikációs metaadat</td>
+<td>P1, +3 hó</td>
+</tr>
+<tr>
+<td>izolált fájlelemzés</td>
+<td>mellékletkockázat</td>
+<td>malware, zip bomb, sandbox escape</td>
+<td>XL / XL</td>
+<td>adat, licenc, felelősség</td>
+<td>P3, külön projekt +18 hó</td>
+</tr>
+<tr>
+<td>weboldal-sandbox</td>
+<td>redirect/DOM/content insight</td>
+<td>SSRF, browser exploit, egress és tartalom</td>
+<td>XL / XL</td>
+<td>third-party content, transzfer</td>
+<td>P3, külön izolált platform +18 hó</td>
+</tr>
+<tr>
+<td>böngészőbővítmény</td>
+<td>kattintás előtti védelem</td>
+<td>böngészési előzmény, nagy jogosultság</td>
+<td>L / L</td>
+<td>store policy, DPIA</td>
+<td>P3, +18 hó</td>
+</tr>
+<tr>
+<td>Android app</td>
+<td>share intent, jobb elérés</td>
+<td>device permission, app supply chain</td>
+<td>L / M</td>
+<td>Play policy, privacy</td>
+<td>P2, +12 hó</td>
+</tr>
+<tr>
+<td>iOS app</td>
+<td>share sheet, jobb elérés</td>
+<td>device permission, app review</td>
+<td>L / M</td>
+<td>App Store policy, privacy</td>
+<td>P2, +12 hó</td>
+</tr>
+<tr>
+<td>telefonos megosztás</td>
+<td>egy mozdulatos bemásolás</td>
+<td>clipboard/intent adat</td>
+<td>M / S</td>
+<td>platform privacy</td>
+<td>P1 PWA/native spike, +6 hó</td>
+</tr>
+<tr>
+<td>Viber/Messenger/WhatsApp megosztás</td>
+<td>családi segítség</td>
+<td>platformhoz adat, deep-link spoofing</td>
+<td>M / M</td>
+<td>platform ToS, controller roles</td>
+<td>P2, +12 hó</td>
+</tr>
+<tr>
+<td>hívás közbeni útmutató</td>
+<td>vishingnél időkritikus</td>
+<td>mikrofon/hívásadat, téves tanács</td>
+<td>XL / L</td>
+<td>telekom, consent, különleges adat</td>
+<td>P3, statikus guide előbb +12 hó; live +24 hó</td>
+</tr>
+<tr>
+<td>közösségi riasztások</td>
+<td>gyors kampánytudatosság</td>
+<td>poisoning, zaklatás, false positive</td>
+<td>L / L</td>
+<td>DSA/moderáció/rágalmazás</td>
+<td>P2, +12 hó</td>
+</tr>
+<tr>
+<td>kampány-trendészlelés</td>
+<td>új minták gyors felismerése</td>
+<td>re-identifikáció, model poisoning</td>
+<td>L / M</td>
+<td>DPIA, derived data licence</td>
+<td>P2 research, +12 hó</td>
+</tr>
+<tr>
+<td>idősek oktatási módja</td>
+<td>tartós készségfejlesztés</td>
+<td>alacsony technikai kockázat</td>
+<td>M / M tartalom</td>
+<td>accessibility/fogyasztóvédelem</td>
+<td>P1, +6 hó</td>
+</tr>
+<tr>
+<td>családtagi értesítés</td>
+<td>támogatás krízisben</td>
+<td>érzékeny esemény megosztása, coercion</td>
+<td>L / M</td>
+<td>explicit consent, szerepkörök</td>
+<td>P3, +18 hó</td>
+</tr>
+<tr>
+<td>intézményi dashboard</td>
+<td>partneri trend és admin</td>
+<td>tenant isolation, inference</td>
+<td>L / L</td>
+<td>DPA, SLA, access control</td>
+<td>P2 fizetett pilot, +12 hó</td>
+</tr>
+<tr>
+<td>B2B API</td>
+<td>integrálható védelem és bevétel</td>
+<td>abuse, scraping, SLA, key leak</td>
+<td>L / L</td>
+<td>licenc, felelősség, DPA</td>
+<td>P2, +12–18 hó</td>
+</tr>
+<tr>
+<td>többnyelvű változat</td>
+<td>szélesebb elérés</td>
+<td>nyelvi pontosság és eltérő csalásminták</td>
+<td>L / L</td>
+<td>országonkénti jog/forrás</td>
+<td>P3, magyar minőség után +18 hó</td>
+</tr>
+<tr>
+<td>kutatási/statisztikai portál</td>
+<td>társadalmi insight</td>
+<td>membership inference, ritka eset</td>
+<td>L / M</td>
+<td>anonimizálás, licenc, DPIA</td>
+<td>P3, +18 hó</td>
+</tr>
+<tr>
+<td>családtagi kezdőképernyő/PWA</td>
+<td>könnyebb visszatérés</td>
+<td>service worker/cache privacy</td>
+<td>S–M / S</td>
+<td>privacy notice frissítés</td>
+<td>P1, +3–6 hó</td>
+</tr>
+</tbody></table></div>
+<h2 id="altalanos-kapu">Általános kapu</h2>
+<p>Minden elemhez szükséges: validált user need, ADR, threat model delta, adatfolyam/DPIA szűrés, jog/licenc review, 12 havi teljes költség, support owner, fagyasztott tesztkészlet, rollback/kill switch és hozzáférhetőségi elfogadás. Aktív web- vagy fájlfeldolgozás nem ugyanannak az MVP-workernek a kiterjesztése: külön izolációs architektúrát igényel.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#altalanos-kapu">Általános kapu</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

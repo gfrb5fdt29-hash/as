@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Nyitott kérdések és döntési napló – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Nyitott kérdések és döntési napló · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/26-open-questions.md</span></div>
+<h1 id="nyitott-kerdesek-es-dontesi-naplo">Nyitott kérdések és döntési napló</h1>
+<h2 id="blokkolo-dontesek">Blokkoló döntések</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kérdés</th>
+<th>Opciók</th>
+<th>Döntési határ</th>
+<th>Owner / bizonyíték</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q01</td>
+<td>Ki a jogi adatkezelő és szolgáltató?</td>
+<td>magánszemély / cég / egyesület-alapítvány / partnerintézmény</td>
+<td>F1 előtt</td>
+<td>alapító + ügyvéd + könyvelő</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>Nonprofit vagy bevételtermelő használat várható?</td>
+<td>tisztán nonprofit / vegyes / kereskedelmi</td>
+<td>API PoC előtt</td>
+<td>business model + legal; Safe Browsing/Web Risk döntés</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>Melyik EU-hosting és subprocessors?</td>
+<td>tender 2–3 konténeres provider között</td>
+<td>F2 előtt</td>
+<td>DPA, régió, egress, backup, TCO</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>Melyik reputációs provider?</td>
+<td>Web Risk / licencelt alternatíva / külső nélkül béta</td>
+<td>F3 előtt</td>
+<td>PoC, DPA, ár, coverage</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>Megengedhető-e teljes URI küldése?</td>
+<td>soha / query nélkül / külön opt-in</td>
+<td>adapter előtt</td>
+<td>DPIA + security/utility teszt</td>
+</tr>
+<tr>
+<td>Q06</td>
+<td>Ki a második P0 domain reviewer?</td>
+<td>társalapító / szerződött expert / partner</td>
+<td>registry launch előtt</td>
+<td>név, SLA, díj</td>
+</tr>
+<tr>
+<td>Q07</td>
+<td>Közösségi beküldés bekerül-e az első publikus verzióba?</td>
+<td>karantén-only / halasztás</td>
+<td>F3 előtt</td>
+<td>moderáció, legal, capacity</td>
+</tr>
+<tr>
+<td>Q08</td>
+<td>Generatív AI bekapcsolható-e?</td>
+<td>off / evidence-only / kutatási pilot</td>
+<td>privacy review után</td>
+<td>DPA, evaluation, cost</td>
+</tr>
+<tr>
+<td>Q09</td>
+<td>Kampány szervezője/kedvezményezettje?</td>
+<td>személy / jogi személy</td>
+<td>4fund onboarding előtt</td>
+<td>4fund + ügyvéd/könyvelő</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Mekkora finanszírozható MVP és 12 havi ops?</td>
+<td>minimum/likely/worst</td>
+<td>kampány előtt</td>
+<td>hivatalos árak + ajánlatok</td>
+</tr>
+</tbody></table></div>
+<h2 id="kutatasi-kerdesek">Kutatási kérdések</h2>
+<ul>
+<li>A célcsoport a „kevés gyanús jel” vagy más megfogalmazást érti-e legkevésbé végleges jóváhagyásként?</li>
+<li>Inkább egy közös beviteli mező vagy URL/üzenet külön választás működik időseknél?</li>
+<li>Melyik három csalástípus a leggyakoribb és legkárosabb a validált magyar mintában?</li>
+<li>A regisztrálható domain technikai megjelenítése segít vagy zavar?</li>
+<li>Mekkora rate limit mellett nincs NAT/accessibility kár?</li>
+<li>RDAP coverage és latency milyen a <code>.hu</code> és a releváns TLD-k esetén a jogszerű használati feltételek mellett?</li>
+<li>Mekkora plusz detektálási értéket ad Web Risk a helyi szabályokhoz képest, és milyen adatvédelmi áron?</li>
+<li>Ki viszi a folyamatos adatgazda/support feladatot az első 12 hónapban?</li>
+</ul>
+<h2 id="dontesi-rekord-sablon">Döntési rekord sablon</h2>
+<p><code>ADR-ID</code>, dátum, státusz, kontextus, opciók, biztonság/privacy/költség/UX hatás, döntés, indok, bizonyíték/forrás, felülvizsgálati dátum, owner. A döntéseket <code>docs/decisions/</code> könyvtárban kell létrehozni a fejlesztési munkamenetben.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#blokkolo-dontesek">Blokkoló döntések</a></li><li><a href="#kutatasi-kerdesek">Kutatási kérdések</a></li><li><a href="#dontesi-rekord-sablon">Döntési rekord sablon</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

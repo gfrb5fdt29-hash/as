@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Tesztelés és minőségmérés – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Tesztelés és minőségmérés · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/15-testing-and-quality.md</span></div>
+<h1 id="teszteles-es-minosegmeres">Tesztelés és minőségmérés</h1>
+<h2 id="tesztpiramis">Tesztpiramis</h2>
+<ul>
+<li>parser/normalizáló property- és fuzz teszt;</li>
+<li>minden szabály unit és magyarázat snapshot teszt;</li>
+<li>adapter contract teszt mockkal, timeout/429/5xx/stale cache esetekkel;</li>
+<li>DB migration, RBAC és audit integration teszt;</li>
+<li>E2E mobil, billentyűzet, screen reader és vészút;</li>
+<li>security: SSRF-egress, XSS, injection, prompt injection, log canary, rate-limit;</li>
+<li>restore, kill switch és degraded-mode game day.</li>
+</ul>
+<h2 id="modell-es-termekmetrikak">Modell- és termékmetrikák</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Terület</th>
+<th>Mérőszám</th>
+<th>Szeletelés / döntés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>detektálás</td>
+<td>recall, false negative rate</td>
+<td>csalástípus, szervezet, URL/URL-nélküli</td>
+</tr>
+<tr>
+<td>téves riasztás</td>
+<td>precision, false positive rate</td>
+<td>legitim sürgetés, új domain, hivatalos domain</td>
+</tr>
+<tr>
+<td>bizonytalanság</td>
+<td>coverage és selective risk</td>
+<td>abstain/bizonytalan esetek minősége</td>
+</tr>
+<tr>
+<td>megszemélyesítés</td>
+<td>recall/precision</td>
+<td>márka és typosquat/homográf</td>
+</tr>
+<tr>
+<td>teljesítmény</td>
+<td>p50/p95/p99, timeout</td>
+<td>helyi vs teljes; cache hit/miss</td>
+</tr>
+<tr>
+<td>költség</td>
+<td>API call/elemzés, Ft vagy EUR/1000 elemzés</td>
+<td>adapterenként, nap/hó</td>
+</tr>
+<tr>
+<td>ellenálló képesség</td>
+<td>részleges válasz aránya, provider outage hatás</td>
+<td>adapterenként</td>
+</tr>
+<tr>
+<td>UX</td>
+<td>task completion, time-to-first-safe-action, comprehension</td>
+<td>korcsoport/digitális magabiztosság</td>
+</tr>
+<tr>
+<td>cselekvés</td>
+<td>vészút megnyitás, hivatalos szervezethez vezető CTA, lépéssor befejezése</td>
+<td>csak aggregált, tartalomhoz nem kötött analitika</td>
+</tr>
+<tr>
+<td>accessibility</td>
+<td>WCAG hibák és blokkolt task</td>
+<td>eszköz/AT</td>
+</tr>
+<tr>
+<td>privacy/security</td>
+<td>PII-log találat, incidens, abuse</td>
+<td>súlyosság</td>
+</tr>
+<tr>
+<td>bizalom</td>
+<td>vitatott minősítés, javítás ideje</td>
+<td>szervezet/csalástípus</td>
+</tr>
+</tbody></table></div>
+<h2 id="kezdeti-release-kuszobok">Kezdeti release-küszöbök</h2>
+<p>Mérnöki hipotézis, validáció után módosítandó: ismert magas kárú csalások recall ≥95% a fagyasztott készleten; összes false negative ≤8%; false positive ≤10%; „ismerten veszélyes” precision ≥99%; helyi p95 &lt;1 s; teljes p95 &lt;4 s; log-PII 0; kritikus accessibility/security hiba 0. Kis tesztkészletnél Wilson-konfidenciaintervallumot is közölni kell, puszta százalék nem elég.</p>
+<h2 id="felhasznaloi-kutatas">Felhasználói kutatás</h2>
+<p>Két kör: formatív 5–8 fő, majd kaputeszt legalább 12 fővel, ebből 6 fő 65+ vagy alacsony digitális magabiztosságú. Feladat: csomag-SMS, banki vishing utóüzenet, legitim sürgetés, már fizetett út. Ne segítsünk, csak előre definiált elakadásnál. Mérjük, megértette-e, hogy a rendszer nem garantál biztonságot.</p>
+<h2 id="monitorozott-regresszio">Monitorozott regresszió</h2>
+<p>Minden ruleset/domain/adapters release ugyanazon fagyasztott corpuson fut; diff riport: szintváltozás, új/eltűnt jel, latency és költség. Magas→alacsony változás manuális jóváhagyást igényel.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#tesztpiramis">Tesztpiramis</a></li><li><a href="#modell-es-termekmetrikak">Modell- és termékmetrikák</a></li><li><a href="#kezdeti-release-kuszobok">Kezdeti release-küszöbök</a></li><li><a href="#felhasznaloi-kutatas">Felhasználói kutatás</a></li><li><a href="#monitorozott-regresszio">Monitorozott regresszió</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

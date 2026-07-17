@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="MVP-hatókör – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>MVP-hatókör · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/04-mvp-scope.md</span></div>
+<h1 id="mvp-hatokor">MVP-hatókör</h1>
+<h2 id="benne-van">Benne van</h2>
+<ul>
+<li>URL parse/normalizálás; domain, subdomain, port, path és query-jelzések;</li>
+<li>IDN/punycode, homográf-heurisztika, typosquat és márka–domain eltérés;</li>
+<li>SMS/e-mail-szöveg, URL-kinyerés és magyar kockázati nyelvi minták;</li>
+<li>kézzel ellenőrzött szervezeti/domainadatbázis első 6 kategóriája: bank, állam, posta/futár, közmű, telekom, nagy piactér;</li>
+<li>RDAP domainkor és státusz ott, ahol elérhető; a hiány nem pozitív jel;</li>
+<li>egy szerződésileg jóváhagyott reputációs szolgáltatás adaptere, plusz kikapcsolható URLhaus domain/URL-feed mint kiegészítő malware-jel;</li>
+<li>magyarázható pontozás és négy kockázati szint;</li>
+<li>három sürgősségi út és külön hivatalos szervezet-ellenőrző lap;</li>
+<li>mobil-first, WCAG 2.2 AA cél;</li>
+<li>cache, rate limit, költség-kill switch, redaktált observability;</li>
+<li>alapszintű admin adatgazdai workflow.</li>
+</ul>
+<h2 id="nincs-benne">Nincs benne</h2>
+<p>Fájl/melléklet, képernyőkép, e-mail fejléc, weboldal-fetch vagy render, redirect-követés, JavaScript, sandbox, böngészőbővítmény, mobilapp, telefonhívás-elemzés, automatikus banki/hatósági bejelentés, családtag-értesítés, B2B API, nyilvános trendportál.</p>
+<h2 id="fontos-szukites">Fontos szűkítés</h2>
+<p>A közösségi bejelentés az MVP-ben <strong>karanténos adatgyűjtő</strong>, nem automatikus reputációs jel. A generatív AI alapértelmezésben kikapcsolható és nem kap teljes, személyes üzenetet. Ha a jogi/privacy review nem készül el, az MVP AI nélkül indul.</p>
+<h2 id="exit-criteria">Exit criteria</h2>
+<ul>
+<li>a teljes <a href="09-threat-model.html">biztonsági kapulista</a> teljesül;</li>
+<li>50 csaló + 30 legitim + 20 bizonytalan, elkülönített teszteseten nincs kritikus regresszió;</li>
+<li>minden magas súlyú jel magyarázata és forrása megjelenik;</li>
+<li>külső szolgáltatás-kiesésben a rendszer helyi eredményt ad;</li>
+<li>idősebb résztvevők legalább 80%-a segítség nélkül eléri és megérti az első teendőt (kezdeti mérnöki küszöb, kutatás után kalibrálandó);</li>
+<li>nincs request body, token vagy teljes query a logmintákban;</li>
+<li>jogi, privacy és pentest blokkoló megállapítás nincs nyitva.</li>
+</ul>
+<h2 id="scope-valtoztatas">Scope-változtatás</h2>
+<p>Új funkció csak threat/privacy/cost elemzéssel, termékgazdai döntéssel és a roadmap módosításával kerülhet be. A „jó lenne” nem elegendő indok; mérhető felhasználói problémát kell csökkentenie.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#benne-van">Benne van</a></li><li><a href="#nincs-benne">Nincs benne</a></li><li><a href="#fontos-szukites">Fontos szűkítés</a></li><li><a href="#exit-criteria">Exit criteria</a></li><li><a href="#scope-valtoztatas">Scope-változtatás</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

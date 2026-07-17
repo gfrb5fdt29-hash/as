@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Termékkövetelmények – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Termékkövetelmények · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/03-product-requirements.md</span></div>
+<h1 id="termekkovetelmenyek">Termékkövetelmények</h1>
+<h2 id="funkcionalis-kovetelmenyek">Funkcionális követelmények</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Követelmény</th>
+<th>MVP elfogadási feltétel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FR-01</td>
+<td>URL és üzenet bemenet</td>
+<td>max. 4 URL vagy 20 000 karakter; világos hibák</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>Biztonságos URL-feldolgozás</td>
+<td>standard parser; egyszeri kanonikus reprezentáció; nincs fetch</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Domain és subdomain</td>
+<td>public-suffix alapú regisztrálható domain és host külön</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>IDN-elemzés</td>
+<td>Unicode és A-label egymás mellett, kevert írásrendszer jelzése</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Üzenetből URL</td>
+<td>nyers és obfuszkált (<code>hxxps</code>, <code>[.]</code>) minták, de nincs automatikus megnyitás</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Szervezet/márka</td>
+<td>csak verziózott, jóváhagyott adatbázisból</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Szabálymotor</td>
+<td>determinisztikus szabály-ID, súly, confidence, evidence, action</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>Külső ellenőrzés</td>
+<td>adapterenként timeout, circuit breaker, cache, adatminimalizálás</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>Eredmény</td>
+<td>szint, top jelek, bizonytalanságok, lefutott/kimaradt checkek, teendő</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Vészútvonalak</td>
+<td>kattintás/adatmegadás/fizetés külön, <a href="29-emergency-guidance-content.html">verziózott teendőtartalommal</a></td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Admin adatkezelés</td>
+<td>reviewer/approver szerep, audit, rollback</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>Bejelentés</td>
+<td>explicit hozzájárulás, anonimizálás, karantén, moderáció</td>
+</tr>
+</tbody></table></div>
+<h2 id="nem-funkcionalis-kovetelmenyek">Nem funkcionális követelmények</h2>
+<ul>
+<li><strong>NFR-S:</strong> OWASP-alapú input-, SSRF-, XSS-, injection- és naplóvédelmi kontrollok; CSP; secret manager; dependency pinning.</li>
+<li><strong>NFR-P:</strong> teljes szöveg tartós tárolása alapértelmezésben 0 nap; request body nincs access logban; query titkok maszkolva.</li>
+<li><strong>NFR-A:</strong> WCAG 2.2 AA cél, billentyűzet, screen reader, 200% zoom, 320 CSS px reflow.</li>
+<li><strong>NFR-R:</strong> szabályalapú válasz külső API-k nélkül; részleges eredmény egyértelmű jelzéssel.</li>
+<li><strong>NFR-O:</strong> p95 válaszidő helyi elemzésre &lt;1 s, teljes online ellenőrzésre mérnöki cél &lt;4 s; timeout után részleges válasz.</li>
+<li><strong>NFR-C:</strong> napi/havi költségkeret, per-IP/session limit, cache és kill switch minden fizetős integrációhoz.</li>
+<li><strong>NFR-M:</strong> korrelációs azonosító, strukturált redaktált log, audit és SLO-k.</li>
+</ul>
+<h2 id="eredmeny-kontraktus">Eredmény-kontraktus</h2>
+<p>Minden válasz: <code>analysis_id</code>, <code>risk_level</code>, <code>score_band</code>, <code>signals[]</code>, <code>uncertainties[]</code>, <code>checks_completed[]</code>, <code>checks_unavailable[]</code>, <code>primary_action</code>, <code>urgent_paths[]</code>, <code>ruleset_version</code>, <code>data_version</code>, <code>generated_at</code>. Nyers pontszám alapértelmezésben nem dominálhatja a képernyőt.</p>
+<h2 id="tiltott-allitasok">Tiltott állítások</h2>
+<p>„Biztonságos”, „ellenőrzötten megbízható”, „100%-os védelem”, „biztosan csalás” csak olyan, kézzel felülvizsgált és jogilag jóváhagyott kontextusban használható, amely ezt ténylegesen alátámasztja. Külső listatalálat megfogalmazása: „az adatforrás ekkor ismert veszélyesként jelezte”.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#funkcionalis-kovetelmenyek">Funkcionális követelmények</a></li><li><a href="#nem-funkcionalis-kovetelmenyek">Nem funkcionális követelmények</a></li><li><a href="#eredmeny-kontraktus">Eredmény-kontraktus</a></li><li><a href="#tiltott-allitasok">Tiltott állítások</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

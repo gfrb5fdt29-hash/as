@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Adatvédelmi terv – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Adatvédelmi terv · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/10-data-protection.md</span></div>
+<h1 id="adatvedelmi-terv">Adatvédelmi terv</h1>
+<p>Ez tervezési dokumentum, nem végleges jogi tanács. A GDPR hivatalos szövege és a NAIH tájékoztatása 2026-07-17-én ellenőrizve: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR</a>, <a href="https://www.naih.hu/adatvedelmi-incidensbejelento-rendszer">NAIH incidensrendszer</a>.</p>
+<h2 id="privacy-first-dontesek">Privacy-first döntések</h2>
+<ul>
+<li>normál elemzés teljes inputja nem kerül tartós tárolásra;</li>
+<li>szerveroldali memory-only feldolgozás, crash dumpból kizárva;</li>
+<li>analitika cookieless, első fél által gyűjtött, durván aggregált legyen, amíg más jogalap nincs jóváhagyva;</li>
+<li>teljes query és személyes token harmadik félhez alapból nem megy;</li>
+<li>AI csak anonimizált, strukturált jelet kap; teljes szöveghez külön DPIA/szerződés/döntés kell;</li>
+<li>közösségi adatbázis külön cél, külön tájékoztatás és explicit hozzájárulás.</li>
+</ul>
+<h2 id="kezelesi-celok-es-tervezett-jogalapok">Kezelési célok és tervezett jogalapok</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Cél</th>
+<th>Adat</th>
+<th>Tervezett jogalap</th>
+<th>Megjegyzés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kért elemzés</td>
+<td>bemásolt input, IP technikai ideig</td>
+<td>szerződés teljesítése vagy jogos érdek – ügyvéd döntse el</td>
+<td>alternatívák mérlegelése kell</td>
+</tr>
+<tr>
+<td>biztonság/abuse</td>
+<td>pszeudonim IP/session, esemény</td>
+<td>jogos érdek</td>
+<td>LIA és rövid retention</td>
+</tr>
+<tr>
+<td>közösségi minta</td>
+<td>redaktált szöveg, consent-ID</td>
+<td>hozzájárulás</td>
+<td>visszavonható, nem feltétele az elemzésnek</td>
+</tr>
+<tr>
+<td>opcionális marketing</td>
+<td>email</td>
+<td>hozzájárulás</td>
+<td>külön rendszer és leiratkozás</td>
+</tr>
+<tr>
+<td>támogatói elszámolás</td>
+<td>platform/könyvelési adatok</td>
+<td>jogi kötelezettség/szerződés</td>
+<td>4fund és könyvelő szerepe tisztázandó</td>
+</tr>
+</tbody></table></div>
+<h2 id="adatkezelo-es-feldolgozok">Adatkezelő és feldolgozók</h2>
+<p>Indulás előtt meg kell nevezni a jogi adatkezelőt, EU-képviseletet ha releváns, és nyilvántartani: hosting, DB/cache, error monitoring, email, AI, reputációs API, analitika, 4fund, könyvelő. Minden feldolgozónál DPA, alfeldolgozó, régió, titkosítás, törlés, incidens-SLA és nemzetközi transzfer dokumentálandó.</p>
+<h2 id="dpia-kuszob">DPIA-küszöb</h2>
+<p>DPIA előzetes szűrés kötelező, mert nagy mennyiségű, potenciálisan pénzügyi és sérülékeny érintetti adat kerülhet a rendszerbe, még rövid időre is. Teljes DPIA szükségességéről adatvédelmi szakértő dönt; közösségi mintatár, AI-nak küldött szöveg és viselkedési botvédelem külön magas kockázatú változás.</p>
+<h2 id="erintetti-jogok">Érintetti jogok</h2>
+<p>Normál elemzésnél magyarázni kell, hogy személyhez rendelt tartós rekord hiányában mi azonosítható. Közösségi minta consent-ID alapján hozzáférhető, helyesbíthető, törölhető és hozzájárulása visszavonható. Kérelemfolyamat: azonosítás minimalizáltan, 30 napon belüli válasz jogi ellenőrzéssel, auditált teljesítés.</p>
+<h2 id="retention-es-torles">Retention és törlés</h2>
+<p>Az <a href="08-data-flow.html">adatfolyam-mátrix</a> kezdeti időtartamai adatvédelmi/jogi review után léphetnek életbe. Minden storage osztálynak owner, TTL, delete job, backup-kezelés és negyedéves mintavételes ellenőrzés kell. „Örökre” retention nincs.</p>
+<h2 id="privacy-notice-vazlat">Privacy notice vázlat</h2>
+<ol>
+<li>ki az adatkezelő és hogyan érhető el;</li>
+<li>mit és miért kezel a normál elemzésben;</li>
+<li>mi nem tárolódik;</li>
+<li>mely külső ellenőrzések futhatnak és milyen minimális adatot kapnak;</li>
+<li>jogalap, retention, címzettek, transzferek;</li>
+<li>automatizált értékelés korlátai és emberi felülvizsgálati lehetőség;</li>
+<li>érintetti jogok és NAIH-panasz;</li>
+<li>közösségi beküldés külön feltételei;</li>
+<li>cookie/analitika;</li>
+<li>változásdátum és verzió.</li>
+</ol>
+<h2 id="incidens">Incidens</h2>
+<p>Az adatvédelmi incidenst dokumentálni kell; ha kockázattal jár, a NAIH felé lehetőség szerint 72 órán belüli bejelentés szükséges a GDPR 33. cikke szerint. Magas kockázatnál az érintetti tájékoztatás követelménye külön értékelendő. Lásd <a href="23-incident-response.html">incidenskezelés</a>.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#privacy-first-dontesek">Privacy-first döntések</a></li><li><a href="#kezelesi-celok-es-tervezett-jogalapok">Kezelési célok és tervezett jogalapok</a></li><li><a href="#adatkezelo-es-feldolgozok">Adatkezelő és feldolgozók</a></li><li><a href="#dpia-kuszob">DPIA-küszöb</a></li><li><a href="#erintetti-jogok">Érintetti jogok</a></li><li><a href="#retention-es-torles">Retention és törlés</a></li><li><a href="#privacy-notice-vazlat">Privacy notice vázlat</a></li><li><a href="#incidens">Incidens</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

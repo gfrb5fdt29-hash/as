@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Magyar csalásellenőrző – közérthető projektbemutató">
+  <meta name="referrer" content="no-referrer">
+  <title>Magyar csalásellenőrző – projektbemutató</title>
+  <style>:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget > :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type="file"]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html > body { padding: 0; }
+
+#partner-brief {
+  --brief-column: 760px;
+  width: 100%;
+  color: var(--foreground);
+  background: var(--background);
+}
+#partner-brief .reading-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  width: var(--brief-progress, 0%);
+  height: 3px;
+  background: var(--viz-series-1);
+  pointer-events: none;
+}
+#partner-brief .skip-link {
+  position: absolute;
+  inset: 8px auto auto 8px;
+  padding: 8px 12px;
+  transform: translateY(-180%);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-sm);
+}
+#partner-brief .skip-link:focus { transform: none; z-index: 30; }
+#partner-brief .brief-hero {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 80px 24px 52px;
+  border-bottom: 1px solid var(--border);
+}
+#partner-brief .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  color: var(--muted-foreground);
+}
+#partner-brief .eyebrow span { white-space: nowrap; }
+#partner-brief .brief-hero h1 { max-width: 780px; }
+#partner-brief .brief-slogan {
+  max-width: 660px;
+  margin-top: 20px;
+  color: var(--primary);
+  font-weight: var(--font-weight-medium);
+}
+#partner-brief .brief-deck {
+  max-width: 720px;
+  margin-top: 20px;
+  color: var(--muted-foreground);
+}
+#partner-brief .brief-stats { margin-top: 32px; }
+#partner-brief .brief-stats .card { min-height: 112px; }
+#partner-brief .brief-stats strong { display: block; margin-bottom: 8px; }
+#partner-brief .brief-stats p { color: var(--muted-foreground); }
+#partner-brief .brief-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, var(--brief-column));
+  justify-content: center;
+  gap: 64px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+#partner-brief .brief-toc {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#partner-brief .brief-toc h2 { margin-bottom: 14px; }
+#partner-brief .brief-toc ol { margin: 0; padding: 0; list-style: none; }
+#partner-brief .brief-toc a {
+  display: block;
+  padding: 5px 0 5px 12px;
+  border-left: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-weight: var(--font-weight-normal);
+}
+#partner-brief .brief-toc a[aria-current="true"] {
+  border-left-color: var(--primary);
+  color: var(--foreground);
+}
+#partner-brief .brief-mobile-toc { display: none; margin-bottom: 32px; }
+#partner-brief .brief-mobile-toc summary { cursor: pointer; font-weight: var(--font-weight-medium); }
+#partner-brief .brief-mobile-toc ol { columns: 2; padding-left: 22px; }
+#partner-brief .brief-article { min-width: 0; }
+#partner-brief .brief-preamble {
+  padding: 24px;
+  margin-bottom: 52px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+}
+#partner-brief .brief-preamble > * + * { margin-top: 14px; }
+#partner-brief .brief-article > h2 {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
+  align-items: start;
+  scroll-margin-top: 28px;
+  margin: 76px 0 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+#partner-brief .brief-article > h2:first-of-type { margin-top: 0; }
+#partner-brief .section-number { color: var(--primary); }
+#partner-brief .brief-article > p,
+#partner-brief .brief-article > ul,
+#partner-brief .brief-article > ol,
+#partner-brief .brief-article > .table-responsive,
+#partner-brief .brief-article > blockquote,
+#partner-brief .brief-article > .brief-visual,
+#partner-brief .brief-article > h3 { margin-top: 18px; }
+#partner-brief .brief-article li + li { margin-top: 8px; }
+#partner-brief .brief-article ul,
+#partner-brief .brief-article ol { padding-left: 24px; }
+#partner-brief .brief-article blockquote {
+  margin-inline: 0;
+  padding: 18px 20px;
+  background: var(--accent);
+  color: var(--foreground);
+  border-radius: var(--radius-md);
+}
+#partner-brief .brief-article blockquote p { margin: 0; }
+#partner-brief .brief-article .table-responsive { margin-block: 24px; }
+#partner-brief .brief-article .table { min-width: 620px; }
+#partner-brief .brief-visual {
+  margin: 28px 0;
+  padding: 22px;
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  border-radius: var(--radius-lg);
+}
+#partner-brief .brief-visual figcaption { margin-bottom: 20px; color: var(--muted-foreground); }
+#partner-brief .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+#partner-brief .flow-node {
+  flex: 1 1 112px;
+  min-height: 92px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card);
+  border-radius: var(--radius-md);
+}
+#partner-brief .flow-node span { color: var(--primary); }
+#partner-brief .flow-arrow { display: grid; place-items: center; color: var(--muted-foreground); }
+#partner-brief .architecture { display: grid; gap: 8px; }
+#partner-brief .arch-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#partner-brief .arch-row:first-child,
+#partner-brief .arch-row:nth-of-type(5) { grid-template-columns: minmax(0, 1fr); }
+#partner-brief .arch-support { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#partner-brief .arch-node {
+  min-height: 84px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border-radius: var(--radius-md);
+}
+#partner-brief .arch-node span { color: var(--muted-foreground); }
+#partner-brief .arch-primary { background: var(--accent); }
+#partner-brief .arch-connector { text-align: center; color: var(--primary); }
+#partner-brief .timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#partner-brief .timeline li {
+  min-height: 116px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--card);
+  border-radius: var(--radius-md);
+}
+#partner-brief .timeline li > span { color: var(--primary); }
+#partner-brief .timeline small { color: var(--muted-foreground); }
+#partner-brief .brief-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 24px 60px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+@media (max-width: 940px) {
+  #partner-brief .brief-layout { grid-template-columns: minmax(0, var(--brief-column)); gap: 0; }
+  #partner-brief .brief-toc { display: none; }
+  #partner-brief .brief-mobile-toc { display: block; }
+}
+@media (max-width: 680px) {
+  #partner-brief .brief-hero { padding: 52px 18px 38px; }
+  #partner-brief .brief-layout { padding: 36px 18px 72px; }
+  #partner-brief .brief-mobile-toc ol { columns: 1; }
+  #partner-brief .brief-article > h2 { grid-template-columns: 32px 1fr; margin-top: 58px; }
+  #partner-brief .brief-preamble,
+  #partner-brief .brief-visual { padding: 16px; }
+  #partner-brief .flow { flex-direction: column; }
+  #partner-brief .flow-node { flex-basis: auto; min-height: 76px; }
+  #partner-brief .flow-arrow { transform: rotate(90deg); }
+  #partner-brief .arch-row,
+  #partner-brief .arch-support { grid-template-columns: 1fr; }
+  #partner-brief .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  #partner-brief .reading-progress,
+  #partner-brief .brief-toc,
+  #partner-brief .brief-mobile-toc,
+  #partner-brief .skip-link { display: none !important; }
+  #partner-brief .brief-hero { padding-top: 24px; }
+  #partner-brief .brief-layout { display: block; max-width: 100%; padding-top: 24px; }
+  #partner-brief .brief-article > h2 { break-after: avoid; }
+  #partner-brief .brief-visual,
+  #partner-brief .table-responsive,
+  #partner-brief blockquote { break-inside: avoid; }
+}
+</style>
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="pwa-home">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="./index.html">
+      <img src="./icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="./index.html">Bemutató</a>
+      <a class="pwa-action" href="./library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+
+<div id="partner-brief">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#brief-content">Ugrás a tartalomra</a>
+  <header class="brief-hero">
+    <div class="eyebrow"><span>Magyar csalásellenőrző</span><span>Projektbemutató</span><span>Tervezési állapot</span></div>
+    <h1>Érthető segítség egy sürgetett pillanatban</h1>
+    <p class="brief-slogan">Másold be. Ellenőrizd. Csak utána dönts.</p>
+    <p class="brief-deck">Egy magyar nyelvű szolgáltatás terve, amely nem tévedhetetlen ítéletet ígér, hanem megmutatja a gyanús jeleket, a bizonytalanságokat és a következő biztonságos lépést.</p>
+    <div class="viz-grid brief-stats">
+      <div class="card"><strong>Jelenlegi állapot</strong><p>Részletes dokumentáció; alkalmazáskód és demó még nincs.</p></div>
+      <div class="card"><strong>Első cél</strong><p>Szűk, magyarázható, mobil-first MVP 1–2 fejlesztőre szabva.</p></div>
+      <div class="card"><strong>Védendő alapelv</strong><p>A beküldött URL adat, nem automatikus hálózati cél.</p></div>
+    </div>
+  </header>
+  <div class="brief-layout">
+    <aside class="brief-toc" aria-label="Tartalomjegyzék"><h2>Tartalom</h2><ol><li><a href="#fejezet-1" data-section-link="fejezet-1">1. Rövid áttekintés</a></li><li><a href="#fejezet-2" data-section-link="fejezet-2">2. Milyen problémát próbál megoldani?</a></li><li><a href="#fejezet-3" data-section-link="fejezet-3">3. Egy szemléltető felhasználói helyzet</a></li><li><a href="#fejezet-4" data-section-link="fejezet-4">4. A tervezett megoldás</a></li><li><a href="#fejezet-5" data-section-link="fejezet-5">5. Mit tartalmaz az első működő változat?</a></li><li><a href="#fejezet-6" data-section-link="fejezet-6">6. Hogyan működne technikailag?</a></li><li><a href="#fejezet-7" data-section-link="fejezet-7">7. A legfontosabb biztonsági alapelv</a></li><li><a href="#fejezet-8" data-section-link="fejezet-8">8. Adatvédelem</a></li><li><a href="#fejezet-9" data-section-link="fejezet-9">9. Az első technikai lépés</a></li><li><a href="#fejezet-10" data-section-link="fejezet-10">10. A fejlesztés tervezett folyamata</a></li><li><a href="#fejezet-11" data-section-link="fejezet-11">11. Finanszírozás és hosszú távú működés</a></li><li><a href="#fejezet-12" data-section-link="fejezet-12">12. Marketing és társadalmi kommunikáció</a></li><li><a href="#fejezet-13" data-section-link="fejezet-13">13. A legfontosabb kockázatok</a></li><li><a href="#fejezet-14" data-section-link="fejezet-14">14. Mi van már kidolgozva?</a></li><li><a href="#fejezet-15" data-section-link="fejezet-15">15. Összkép</a></li></ol></aside>
+    <main id="brief-content" class="brief-article">
+      <details class="brief-mobile-toc"><summary>Tartalomjegyzék</summary><ol><li><a href="#fejezet-1" data-section-link="fejezet-1">1. Rövid áttekintés</a></li><li><a href="#fejezet-2" data-section-link="fejezet-2">2. Milyen problémát próbál megoldani?</a></li><li><a href="#fejezet-3" data-section-link="fejezet-3">3. Egy szemléltető felhasználói helyzet</a></li><li><a href="#fejezet-4" data-section-link="fejezet-4">4. A tervezett megoldás</a></li><li><a href="#fejezet-5" data-section-link="fejezet-5">5. Mit tartalmaz az első működő változat?</a></li><li><a href="#fejezet-6" data-section-link="fejezet-6">6. Hogyan működne technikailag?</a></li><li><a href="#fejezet-7" data-section-link="fejezet-7">7. A legfontosabb biztonsági alapelv</a></li><li><a href="#fejezet-8" data-section-link="fejezet-8">8. Adatvédelem</a></li><li><a href="#fejezet-9" data-section-link="fejezet-9">9. Az első technikai lépés</a></li><li><a href="#fejezet-10" data-section-link="fejezet-10">10. A fejlesztés tervezett folyamata</a></li><li><a href="#fejezet-11" data-section-link="fejezet-11">11. Finanszírozás és hosszú távú működés</a></li><li><a href="#fejezet-12" data-section-link="fejezet-12">12. Marketing és társadalmi kommunikáció</a></li><li><a href="#fejezet-13" data-section-link="fejezet-13">13. A legfontosabb kockázatok</a></li><li><a href="#fejezet-14" data-section-link="fejezet-14">14. Mi van már kidolgozva?</a></li><li><a href="#fejezet-15" data-section-link="fejezet-15">15. Összkép</a></li></ol></details>
+      <div class="brief-preamble"><p>Ez a dokumentum a projekt jelenlegi, részletes tervezési anyagának közérthető összefoglalója. Nem üzleti ajánlat, nem toborzóanyag, és nem azt állítja, hogy minden döntés megszületett. A cél az, hogy egy technológia iránt érdeklődő olvasó egyben lássa a problémát, a tervezett megoldást, a megvalósítás logikáját és a nehézségeket.</p>
+<p>Az egyes állítások négyféle státuszban jelennek meg:</p>
+<ul>
+<li><strong>Már megtervezett:</strong> van róla részletes termék- vagy műszaki terv.</li>
+<li><strong>Ajánlott irány:</strong> a dokumentáció ezt tartja a legjobb kiindulásnak, de a megvalósítás előtt még igazolni kell.</li>
+<li><strong>Még ellenőrzendő:</strong> jogi, adatvédelmi, szolgáltatói vagy felhasználói validáció szükséges.</li>
+<li><strong>Későbbi lehetőség:</strong> tudatosan nem része az első verziónak.</li>
+</ul>
+</div>
+      <h2 id="fejezet-1"><span class="section-number" aria-hidden="true">01</span><span>Rövid áttekintés</span></h2>
+<p>A projekt egy magyar nyelvű, ingyenesen használható webszolgáltatás terve. Abban segítene, hogy egy laikus felhasználó — különösen egy idősebb vagy technikailag bizonytalan ember — könnyebben felismerje a gyanús SMS-eket, e-maileket és webes hivatkozásokat.</p>
+<p>A használat egyszerű lenne: a felhasználó bemásol egy linket vagy egy üzenetet, a rendszer pedig megvizsgálja a benne található kockázati jeleket. Nem csupán egy zöld vagy piros jelzést adna, hanem elmondaná, mi gyanús, mit nem sikerült ellenőrizni, és mi legyen a következő biztonságos lépés. Külön útmutatót adna akkor is, ha valaki már kattintott, adatot adott meg, fizetett vagy utalt.</p>
+<p>A szolgáltatás nem vírusirtó, nem hatóság, és nem ígérne teljes biztonságot. A fő szerepe az, hogy megszakítsa a csalók által létrehozott sürgetett döntési helyzetet. A csalás gyakran nem azért sikeres, mert az áldozat semmit sem tud a technológiáról, hanem azért, mert néhány perc alatt, félelem vagy sürgetés alatt kell döntenie.</p>
+<p>A projekt jelenleg tervezési állapotban van. Alkalmazáskód és működő demó még nem készült, viszont már rendelkezésre áll a termék-, MVP-, architektúra-, biztonsági, adatvédelmi, jogi, finanszírozási és üzemeltetési terv. A dokumentáció egy külön kritikus felülvizsgálatot is tartalmaz, amely nemcsak az ötlet előnyeit, hanem a gyenge pontjait is feltárja.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/00-project-overview.html">projektáttekintés</a>, <a href="documents/readme.html">README</a>, <a href="documents/plan.html">projektállapot</a>.</p>
+<h2 id="fejezet-2"><span class="section-number" aria-hidden="true">02</span><span>Milyen problémát próbál megoldani?</span></h2>
+<p>A magyar felhasználók sokféle online megtévesztéssel találkozhatnak. Gyakori forma a hamis csomagküldési értesítés, a bank nevében érkező telefonhívás vagy üzenet, a közműtartozásra hivatkozó felszólítás, a Marketplace-futáros csalás, az unokázós történet, a távoli hozzáférési program telepítésének kérése vagy a túl szépnek tűnő befektetési ajánlat.</p>
+<p>Ezek közös jellemzője, hogy valamilyen érzelmi nyomást hoznak létre. „Most azonnal fizessen.” „Zárolni fogjuk a fiókját.” „A csomagját nem tudjuk kézbesíteni.” „Gyanús tranzakciót észleltünk.” A csaló azt szeretné, hogy az ember ne álljon meg ellenőrizni a helyzetet.</p>
+<p>A felismerés azért is nehéz, mert a modern csaló üzenet már nem feltétlenül rossz magyarságú vagy látványosan hibás. Lehet jó a helyesírása, hitelesnek tűnhet a logója, és akár egy ismert szolgáltató megszokott hangnemét is utánozhatja. A feladó neve önmagában nem bizonyít semmit, mobilon pedig a teljes linket vagy e-mail-címet nehéz átlátni.</p>
+<p>Az idősebb vagy kevésbé technikai felhasználó különösen kiszolgáltatott lehet. Nem biztos, hogy tudja, mi a különbség egy domain és egy aldomain között, hogyan kell egy punycode-os címet értelmezni, vagy hol található a bank valódi ügyfélszolgálati száma. Még fontosabb, hogy gyakran nincs kitől azonnal segítséget kérnie.</p>
+<p>A „ne kattints gyanús linkre” tanács önmagában kevés. A nehéz kérdés éppen az, hogy mitől gyanús valami. Egy valódi szolgáltató is küldhet sürgető értesítést, egy csaló pedig írhat hibátlan szöveget. Használható segítséghez az embernek meg kell mutatni a konkrét jeleket, a bizonytalanságokat és a következő lépést.</p>
+<p>A tervezett szolgáltatás ezt a hiányt töltené be: egy könnyen elérhető, magyar nyelvű „második ellenőrzési pont” lenne. Nem döntene az ember helyett, de segítene lelassítani a helyzetet és külön, hivatalos csatornára terelni az ellenőrzést.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/01-problem-and-social-impact.html">probléma és társadalmi hatás</a>, <a href="documents/02-user-groups-and-use-cases.html">felhasználói csoportok</a>.</p>
+<h2 id="fejezet-3"><span class="section-number" aria-hidden="true">03</span><span>Egy szemléltető felhasználói helyzet</span></h2>
+<p>Képzeljünk el egy egyszerű, nem valós esettanulmányként bemutatott helyzetet. Egy nagymama SMS-t kap arról, hogy csomagja érkezett, de egy kis összegű újrakézbesítési díjat kell fizetnie. Az üzenetben link is van, és azt írja, hogy a csomagot csak rövid ideig tartják vissza.</p>
+<p>Az unokája azt javasolja, hogy előbb másolják be az üzenetet a csalásellenőrző oldalba. A rendszer felismeri, hogy az üzenet sürget, kis összegű fizetést kér, és csomagküldő szolgáltató nevében szólal meg. A link elemzése azt mutatja, hogy a domain nem szerepel a megnevezett szolgáltató kézzel ellenőrzött hivatalos domainjei között. Az eredmény ezért nem pusztán annyi, hogy „piros”, hanem például ez:</p>
+<blockquote>
+<p><strong>Magas kockázat. Ne adjon meg adatot ezen a linken.</strong> Az üzenet sürgető fizetést kér, és a link domainje nem az említett szolgáltató hivatalos domainje. Nyissa meg külön a szolgáltató hivatalos oldalát, vagy ellenőrizze a csomagot a már ismert alkalmazásban.</p>
+</blockquote>
+<p>A rendszer azt is közli, ha egy külső ellenőrzés nem futott le. Az, hogy egy link nincs rajta egy veszélylistán, nem bizonyítja, hogy biztonságos: egy új csaló oldal még nem feltétlenül ismert.</p>
+<figure class="brief-visual" aria-labelledby="user-flow-caption">
+    <figcaption id="user-flow-caption">A szolgáltatás megszakítja a sürgetett döntést, és külön hivatalos ellenőrzési csatornához vezeti a felhasználót.</figcaption>
+    <div class="flow flow-five" role="img" aria-label="Gyanús üzenet, bemásolás, ellenőrzések, magyarázott eredmény, biztonságos következő lépés">
+      <div class="flow-node"><span>01</span><strong>Gyanús SMS vagy link</strong></div><div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node"><span>02</span><strong>Bemásolás</strong></div><div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node"><span>03</span><strong>Ellenőrzések</strong></div><div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node"><span>04</span><strong>Érthető eredmény</strong></div><div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node"><span>05</span><strong>Hivatalos csatorna</strong></div>
+    </div>
+  </figure>
+
+<p>A teendők attól is függnek, mi történt már:</p>
+<div class="table-responsive"><table class="table">
+<thead>
+<tr>
+<th>Helyzet</th>
+<th>Első javasolt irány</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Még nem kattintott</td>
+<td>Ne nyissa meg a linket; ellenőrizze külön a hivatalos oldalt vagy alkalmazást.</td>
+</tr>
+<tr>
+<td>Már kattintott</td>
+<td>Ne adjon meg adatot, ne töltsön le semmit, zárja be az oldalt; ha telepítés indult, szakítsa meg.</td>
+</tr>
+<tr>
+<td>Már adatot adott meg</td>
+<td>Banki adatnál azonnal a bank hivatalos csatornája; más fióknál jelszócsere megbízható eszközről és aktív munkamenetek visszavonása.</td>
+</tr>
+<tr>
+<td>Már fizetett vagy utalt</td>
+<td>Azonnal kapcsolat a számlavezető bankkal, a tranzakció és kommunikáció adatainak megőrzése, majd a hivatalos útmutatás szerinti további lépések.</td>
+</tr>
+</tbody></table></div>
+<p>Ezek az útmutatók nem személyre szabott jogi vagy pénzügyi tanácsok. A banki és hatósági elérhetőségek csak frissen ellenőrzött hivatalos forrásból jelenhetnének meg.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/29-emergency-guidance-content.html">sürgősségi teendők</a>, <a href="documents/16-accessibility-and-ux.html">UX-terv</a>.</p>
+<h2 id="fejezet-4"><span class="section-number" aria-hidden="true">04</span><span>A tervezett megoldás</span></h2>
+<p>A felhasználó kétféle bemenetet adhatna meg: egy URL-t, vagy egy SMS/e-mail szövegét. Az üzenetben található linkeket a rendszer automatikusan felismerné, de nem nyitná meg őket.</p>
+<p>Az elemzés több, egymást kiegészítő rétegből állna:</p>
+<ol>
+<li><strong>URL- és domainvizsgálat.</strong> Megnézné a valódi regisztrálható domaint, a megtévesztő aldomainstruktúrát, a szokatlan portot, az IP-címes hivatkozást, az elgépelésre vagy homográfra hasonlító domaint, valamint az IDN/punycode-jeleket.</li>
+<li><strong>Szöveges minták.</strong> Keresné a sürgetést, fenyegetést, jelszó-, PIN-, bankkártya- vagy egyszer használatos kódkérést, a „biztonságos számlára” utalást, a távoli hozzáférés telepítését és más ismert forgatókönyveket.</li>
+<li><strong>Szervezet és domain összevetése.</strong> Ha az üzenet egy bank, futár vagy állami szerv nevében szólal meg, a linket összevetné a kézzel ellenőrzött hivatalos domainadatbázissal.</li>
+<li><strong>Korlátozott külső ellenőrzések.</strong> Ahol jogilag, adatvédelmileg és költség szempontjából elfogadható, domain-regisztrációs vagy reputációs adatforrások adhatnának további jelet.</li>
+</ol>
+<p>A rendszer minden észlelt jelhez szabályazonosítót, súlyt, bizonyosságot, forrást, magyar magyarázatot és javasolt teendőt rendelne. Az egymást átfedő jeleket nem számolná korlátlanul többször. A pontozás négy eredménykategóriába vezetne: „Kevés gyanús jel”, „Óvatosság szükséges”, „Magas kockázat” és „Ismerten veszélyes”. A „biztonságos” minősítés tudatosan tiltott.</p>
+<p>Az „ismerten veszélyes” kategória csak friss, jóváhagyott reputációs találatból jöhetne. Ezzel szemben egy külső adatbázisban nem szereplő link nem kapna pozitív pontot: a „nincs találat” semleges eredmény.</p>
+<p>A végső képernyő a kockázati szint mellett a legerősebb jeleket, az ellenőrzés bizonytalanságait, a lefutott és kimaradt vizsgálatokat, valamint egy elsődleges teendőt mutatna. Ez fontos különbség egy egyszerű linkellenőrzőhöz képest: a cél nem az ítélet, hanem a magyarázható döntéstámogatás.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/03-product-requirements.html">termékkövetelmények</a>, <a href="documents/05-risk-scoring.html">pontozási modell</a>.</p>
+<h2 id="fejezet-5"><span class="section-number" aria-hidden="true">05</span><span>Mit tartalmaz az első működő változat?</span></h2>
+<h3>Amit az MVP tudna</h3>
+<ul>
+<li>URL és SMS/e-mail-szöveg fogadása, biztonságos parse-olása és normalizálása;</li>
+<li>domain, aldomain, port, útvonal és érzékeny query-jelek vizsgálata;</li>
+<li>IDN/punycode, lehetséges homográf és elgépeléses domain felismerése;</li>
+<li>magyar sürgető, fenyegető, adatbekérő és fizetési minták keresése;</li>
+<li>kézzel ellenőrzött domainadatbázis hat elsődleges kategóriához: bank, állam, posta/futár, közmű, telekom és nagy piactér;</li>
+<li>RDAP-adatok használata ott, ahol elérhetők, valamint egy szerződésileg jóváhagyott reputációs adapter;</li>
+<li>magyarázható pontozás, három sürgősségi út, mobil-first és WCAG 2.2 AA cél;</li>
+<li>cache, rate limit, költséglimit és alapszintű admin-adatgazdai workflow.</li>
+</ul>
+<h3>Amit az MVP még nem tudna</h3>
+<p>Nem kezelne fájlt vagy mellékletet, képernyőképet, e-mail fejlécet, weboldal-renderelést, redirect-követést, JavaScriptet, sandboxot, böngészőbővítményt, mobilalkalmazást vagy telefonhívás-elemzést. Nem tenne automatikus banki vagy rendőrségi bejelentést, és nem kínálna B2B API-t vagy nyilvános trendportált.</p>
+<p>Az első változat szűk tartása biztonsági és kapacitási döntés. Egy aktív weboldal-megnyitó vagy fájlelemző teljesen új támadási felületet és izolált infrastruktúrát kívánna. Egy 1–2 fős csapatnak először azt kell bizonyítania, hogy az alap URL- és szövegelemzés megbízható, érthető és fenntartható.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/04-mvp-scope.html">MVP-hatókör</a>, <a href="documents/28-post-mvp-backlog.html">későbbi backlog</a>.</p>
+<h2 id="fejezet-6"><span class="section-number" aria-hidden="true">06</span><span>Hogyan működne technikailag?</span></h2>
+<p>Az ajánlott irány egy EU-régióban futó, moduláris TypeScript-monolit. A „monolit” itt nem egy összekuszált programot jelent, hanem azt, hogy az első verzió fő részei egy közös kódbázisban maradnak, világos modulhatárokkal. Ez egyszerűbb deployt, egységes típusokat és kisebb üzemeltetési terhet adhat 1–2 fejlesztőnek.</p>
+<figure class="brief-visual" aria-labelledby="architecture-caption">
+    <figcaption id="architecture-caption">Egyszerűsített rendszerkép: a helyi szabálymotor az alap, a külső szolgáltatások és az AI leválasztható kiegészítők.</figcaption>
+    <div class="architecture" role="img" aria-label="Böngészőből a bemeneti ellenőrzésen át a szabálymotorba jut az adat; a szabálymotor adatbázist, cache-t, workert és opcionális AI-t használ">
+      <div class="arch-row"><div class="arch-node arch-primary"><strong>Felhasználó böngészője</strong><span>URL vagy üzenet</span></div></div>
+      <div class="arch-connector" aria-hidden="true">↓</div>
+      <div class="arch-row"><div class="arch-node"><strong>Webes felület és API</strong><span>mobil-first, szerveroldali kulcskezelés</span></div><div class="arch-node"><strong>Bemeneti védelem</strong><span>normalizálás és redakció</span></div></div>
+      <div class="arch-connector" aria-hidden="true">↓</div>
+      <div class="arch-row"><div class="arch-node arch-primary"><strong>Szabálymotor</strong><span>magyarázható jelek és eredmény</span></div></div>
+      <div class="arch-connector" aria-hidden="true">↓</div>
+      <div class="arch-row arch-support"><div class="arch-node"><strong>PostgreSQL</strong><span>szabályok, domainek, audit</span></div><div class="arch-node"><strong>Rövid cache</strong><span>deduplikáció és költségvédelem</span></div><div class="arch-node"><strong>Külön worker</strong><span>csak engedélyezett API-k</span></div><div class="arch-node"><strong>Opcionális AI</strong><span>redaktált magyarázat, nem döntés</span></div></div>
+    </div>
+  </figure>
+
+<p>A webes felület mobilra optimalizált lenne, és a böngészőben nem tartalmazna külső API-kulcsot. A szerveroldali bemeneti réteg korlátozná az adatmennyiséget, normalizálná az Unicode- és URL-formátumot, valamint eltávolítaná vagy maszkolná az érzékeny adatokat.</p>
+<p>A szabálymotor tiszta, verziózott szabályokból állna. Az eredmény nem egy modell homályos véleménye, hanem visszakövethető jelek összessége. A PostgreSQL tárolná a szabályokat, a hivatalos szervezetek és domainek nyilvántartását, valamint az adminisztratív auditot — a normál felhasználó teljes bemásolt üzenetét viszont nem.</p>
+<p>A rövid élettartamú cache csökkentené a külső hívások számát és a költséget. Ugyanannak a megtisztított, normalizált erőforrásnak az eredménye rövid ideig újrahasználható lenne, de nyers üzenet vagy teljes query nem kerülhetne bele.</p>
+<p>A külön worker-folyamat végezné azokat a külső ellenőrzéseket, amelyek nem szükségesek a helyi szabályok lefuttatásához. Csak előre beállított szolgáltatói címeket érhetne el. Ha egy külső szolgáltató lassú, kiesik vagy eléri a költséglimitet, a rendszer továbbra is adna helyi eredményt, és egyértelműen jelezné, melyik ellenőrzés maradt ki.</p>
+<p>A hivatalos domainadatbázis nem automatikus keresési eredményekből épülne. Minden fontos rekordhoz legalább két érdemi bizonyíték, ellenőrzési dátum, külön javaslattevő és jóváhagyó, lejárati státusz és visszagörgethető audit tartozna.</p>
+<p>Az AI szerepe korlátozott. Nem számítaná a pontot, nem böngészne, nem hívna eszközt, és nem találhatna ki hivatalos elérhetőséget. Legfeljebb a már strukturált, redaktált jelekből készíthetne közérthető szövegtervezetet. Ha az AI kiesik vagy adatvédelmileg nem hagyható jóvá, a teljes alapútvonal sablonos magyar magyarázattal tovább működne.</p>
+<p>Alternatívaként felmerült külön Python/FastAPI elemzőszolgáltatás és egy erősen serverless architektúra is. A Python akkor lehetne előnyös, ha később valódi gépi tanulási komponens válik szükségessé. A serverless modell gyorsan indítható, de több szolgáltatói kötöttséget és széttartó konfigurációt hozhat. Az MVP jelenlegi szabályalapú feladatához a TypeScript-megoldás kisebb összetettségűnek tűnik.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/06-system-architecture-options.html">architektúra-alternatívák</a>, <a href="documents/07-recommended-architecture.html">ajánlott architektúra</a>, <a href="documents/08-data-flow.html">adatfolyam</a>, <a href="documents/13-ai-usage-and-fallback.html">AI-fallback</a>.</p>
+<h2 id="fejezet-7"><span class="section-number" aria-hidden="true">07</span><span>A legfontosabb biztonsági alapelv</span></h2>
+<blockquote>
+<p><strong>A felhasználó által beküldött URL kizárólag adat. A rendszer nem végez rá automatikusan DNS-, HTTP- vagy más hálózati lekérést.</strong></p>
+</blockquote>
+<p>Ez a projekt egyik legerősebb és legfontosabb döntése. Egy naiv linkellenőrző megpróbálhatná szerverről megnyitni a beküldött weboldalt, követni az átirányításokat vagy letölteni a tartalmát. Ezzel azonban maga a szolgáltatás válna támadhatóvá.</p>
+<p>Egy rosszindulatú URL nemcsak egy nyilvános csaló oldalra mutathat. Megpróbálhat belső hálózati címet, localhostot, felhős metaadat-végpontot vagy más, a felhasználó számára elérhetetlen erőforrást elérni a szerveren keresztül. Az ilyen támadási osztály egyik ismert formája az SSRF. Átirányítással vagy DNS-manipulációval az egyszeri címellenőrzés is megkerülhető lehet.</p>
+<p>Az MVP ezért nem „odamegy és megnézi” a gyanús weboldalt. A link karaktereit, szerkezetét, valódi domainjét és más passzív jeleit vizsgálja, miközben a worker csak saját, előre engedélyezett külső szolgáltatókhoz kapcsolódhat.</p>
+<p>A process-szintű egress-tilalom azt jelenti, hogy ezt nem pusztán programozói jó szándékra bízzuk. A futó folyamat hálózati jogosultsága is korlátozott: a felhasználó által megadott host felé akkor sem tud kapcsolatot nyitni, ha később egy programhiba ezt megpróbálná.</p>
+<p>Az első proof of concept éppen ezt az invariánst bizonyítaná. Nem elég azt tesztelni, hogy a program „normál esetben” nem hívja meg a linket; automatizált tesztekkel kell igazolni, hogy loopback, privát, link-local, IPv6-os, felhős metaadat- és nyilvános felhasználói cím felé sem indul DNS- vagy socket-kapcsolat.</p>
+<p><strong>Részletes műszaki háttér:</strong> <a href="documents/09-threat-model.html">fenyegetési modell</a>, <a href="documents/07-recommended-architecture.html">ajánlott architektúra</a>.</p>
+<h2 id="fejezet-8"><span class="section-number" aria-hidden="true">08</span><span>Adatvédelem</span></h2>
+<p>Egy bemásolt SMS vagy URL több érzékeny adatot tartalmazhat, mint elsőre látszik: nevet, telefonszámot, e-mail-címet, csomagazonosítót, bankszámlára utaló információt, jelszó-visszaállító tokent vagy egy személyre szabott ügyintézési linket. A teljes link query része akár közvetlen hozzáférést biztosító kódot is rejthet.</p>
+<p>Ezért a normál elemzés nyers bemenete alapértelmezésben csak a kérés élettartamáig, szervermemóriában élne. Nem kerülne adatbázisba, cache-be, queue-ba vagy alkalmazáslogba. A hibakeresés sem írhatná ki automatikusan a request body tartalmát.</p>
+<p>A query-redakció azt jelenti, hogy a kérdőjel utáni paraméterek értékeit a rendszer maszkolja. Megmaradhat például az a jel, hogy a link <code>login</code> vagy <code>payment</code> nevű paramétert tartalmaz, de maga a token, session-azonosító, e-mail-cím vagy fiókadat nem. A cache is csak megtisztított, kulcsolt reprezentációval dolgozna.</p>
+<p>Külső szolgáltatóhoz csak a feltétlenül szükséges adat mehetne. RDAP-vizsgálathoz elegendő lehet a regisztrálható domain. Egy reputációs szolgáltatás esetén előnyben részesítendő a domain-, hash- vagy más minimális ellenőrzés; teljes, személyre szabott URL csak külön jogi, adatvédelmi és szolgáltatói jóváhagyás után jöhet szóba. Tokenes query alapból nem továbbítható.</p>
+<p>Nyitott kérdés marad a végleges jogi adatkezelő személye vagy szervezete, az adatkezelési jogalap, a DPIA szükségességének végső megítélése, a konkrét hosting- és API-szolgáltatók adatfeldolgozói feltétele, az EU-n kívüli hozzáférés lehetősége és az egyes megőrzési idők jogi jóváhagyása. Az, hogy egy szolgáltatás EU-régiót kínál, önmagában még nem old meg minden nemzetközi adattovábbítási kérdést.</p>
+<p>A közösségi mintabeküldés külön adatkezelési cél lenne, explicit hozzájárulással, automatikus és kézi anonimizálással, karanténnal. Az MVP-ben egy ilyen minta sem módosítaná automatikusan a reputációt.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/10-data-protection.html">adatvédelmi terv</a>, <a href="documents/08-data-flow.html">adatfolyam</a>, <a href="documents/17-legal-checklist.html">jogi ellenőrzőlista</a>.</p>
+<h2 id="fejezet-9"><span class="section-number" aria-hidden="true">09</span><span>Az első technikai lépés</span></h2>
+<p>Az első PoC tudatosan nem látványos webes felület lenne. Egy hálózatmentes TypeScript-könyvtár azt bizonyítaná, hogy a rendszer képes megbízhatóan értelmezni és egységesen reprezentálni a felhasználó által bemásolt URL-eket.</p>
+<p>A PoC feladatai:</p>
+<ul>
+<li>URL-parse és kanonikus forma előállítása;</li>
+<li>public-suffix alapján a valódi regisztrálható domain meghatározása;</li>
+<li>Unicode IDN és punycode A-label/U-label megjelenítése;</li>
+<li>userinfo, port, IP-cím és érzékeny query-jelek felismerése;</li>
+<li>parser edge case-ek és megtévesztő címek tesztelése;</li>
+<li>redaktált, biztonságos cache-kulcs előállítása;</li>
+<li>process-szintű hálózati tiltás bizonyítása;</li>
+<li>nagy, generált és kézzel összeállított biztonsági tesztkorpusz futtatása.</li>
+</ul>
+<p>Ez a PoC a rendszer legfontosabb technikai alapját és biztonsági ígéretét ellenőrzi. Ha a parser eltérően értelmez egy címet, vagy a folyamat mégis hálózatot ér el, akkor minden ráépülő pontozás és felület bizonytalan alapra kerülne. Ezért értékesebb ezzel kezdeni, mint egy látványos, de még nem megbízható demóval.</p>
+<p><strong>Részletes háttér és elfogadási feltételek:</strong> <a href="documents/27-next-session-handoff.html">következő munkamenet handoff</a>.</p>
+<h2 id="fejezet-10"><span class="section-number" aria-hidden="true">10</span><span>A fejlesztés tervezett folyamata</span></h2>
+<p>A roadmap egymásra épülő kapukból áll. A következő fázis nem pusztán azért indul, mert az előzőre szánt idő eltelt, hanem mert teljesültek a meghatározott kilépési feltételek.</p>
+<figure class="brief-visual" aria-labelledby="roadmap-caption">
+    <figcaption id="roadmap-caption">A fejlesztés kapukon halad át: a következő szakasz csak ellenőrzött eredmény után indul.</figcaption>
+    <ol class="timeline" aria-label="Nyolc fejlesztési fázis">
+      <li><span>1</span><strong>Validáció</strong><small>valódi probléma és célcsoport</small></li>
+      <li><span>2</span><strong>Tervezés</strong><small>scope, adatfolyam, biztonság</small></li>
+      <li><span>3</span><strong>Technikai PoC</strong><small>URL-kezelés és egress-tilalom</small></li>
+      <li><span>4</span><strong>Belső MVP</strong><small>felület, szabályok, registry</small></li>
+      <li><span>5</span><strong>Audit</strong><small>security és privacy ellenőrzés</small></li>
+      <li><span>6</span><strong>User test</strong><small>érthetőség és hozzáférhetőség</small></li>
+      <li><span>7</span><strong>Kampánydemó</strong><small>valódi működés és költségmodell</small></li>
+      <li><span>8</span><strong>Indulás</strong><small>fokozatos forgalom és üzem</small></li>
+    </ol>
+  </figure>
+
+<ol>
+<li><strong>Validáció.</strong> Célcsoport-interjúk, csalási minták feltérképezése, felhasználói helyzetek és jogi alapkérdések. Az eredmény annak igazolása, hogy valóban ezt a problémát és ilyen formában érdemes megoldani. Előfeltétel a célcsoporthoz való hozzáférés.</li>
+<li><strong>Termék- és rendszertervezés.</strong> Az MVP véglegesítése, adatfolyam, fenyegetési modell, domainadat-séma és első szabálykészlet. Függ a jogi személy, az adatkezelői és az üzleti modell alapdöntéseitől.</li>
+<li><strong>Technikai PoC.</strong> A hálózatmentes URL-parser, IDN/public-suffix kezelés, egress-tilalom és mockolt RDAP-adapter elkészítése. Eredménye egy tesztelt műszaki alap és dokumentált korlátlista.</li>
+<li><strong>Belső MVP.</strong> Webes felület, szabálymotor, domainregistry, cache, rate limit, adapter-mockok és alap adminfolyamat. Ehhez már szükséges a PoC, az első címkézett adatset és a szűk scope fegyelmezett tartása.</li>
+<li><strong>Biztonsági és adatvédelmi ellenőrzés.</strong> Független pentest, DPIA/DPA-vizsgálat, log-privacy ellenőrzés, mentési és visszaállítási próba. Nyitott kritikus vagy magas hiba mellett nem lép tovább a projekt.</li>
+<li><strong>Felhasználói tesztelés.</strong> Laikus és idősebb felhasználók feladatalapú tesztje, hozzáférhetőségi vizsgálat és a pontozási küszöbök kalibrálása. Nem elég a WCAG-megfelelés; azt is mérni kell, hogy az ember valóban megérti-e az első teendőt.</li>
+<li><strong>Kampány előtti demó.</strong> Valódi, de biztonságos demó szintetikus adatokkal, kampányvideó, tételes költségmodell és 12 havi működési terv. Függ a jogi, privacy- és security-kapuk lezárásától.</li>
+<li><strong>Nyilvános indulás.</strong> Fokozatos forgalomterhelés, költségfigyelés, incidensrota, visszajelzés és szabályozott release. Az indulás nem egyszeri pillanat, hanem ellenőrzött felfutás.</li>
+</ol>
+<p>A dokumentált becslések szerint a teljes út jelentős, több fázisú munka. Két fejlesztő csökkentheti a naptári időt, de a jogi ellenőrzés, a felhasználói kutatás és a külső audit nem feleződik automatikusan.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/21-development-roadmap.html">fejlesztési roadmap</a>, <a href="documents/15-testing-and-quality.html">minőségmérés</a>.</p>
+<h2 id="fejezet-11"><span class="section-number" aria-hidden="true">11</span><span>Finanszírozás és hosszú távú működés</span></h2>
+<p>A 4fund-kampány célja nem pusztán az alkalmazás elkészítése lenne, hanem a magyar csalásellenőrző létrehozása és legalább az első 12 hónapos ingyenes lakossági működésének fedezése. Kampány csak működő, auditált demó, jogi és adatvédelmi ellenőrzés, valamint tételes költségmodell után indulhatna.</p>
+<p>A költségvetés fő csoportjai a fejlesztés és termékmunka; hosting, adatbázis, cache, mentés és e-mail; reputációs vagy AI-szolgáltatások; pentest, jog, privacy és hozzáférhetőségi audit; monitoring, támogatás és moderáció; kampánykommunikáció; könyvelés és adó; valamint a dokumentáció szerint legalább 20%-os váratlan költségtartalék. Végleges célösszeg még nincs, és nem is lenne felelős addig meghatározni, amíg ezekhez nincs hivatalos ár vagy ajánlat.</p>
+<p>Nem szükséges minden fizetős szolgáltatást az első napon megvásárolni. A helyi szabálymotor és az AI nélküli fallback önállóan is működhet. A külső hívások cache-elhetők, deduplikálhatók, napi és havi költséglimittel, riasztási küszöbbel és adapterenkénti leállítókapcsolóval védhetők. Ha egy keret elfogy, a szolgáltatás részleges, óvatos eredményt adna ahelyett, hogy leállna vagy kontrollálatlan költséget termelne.</p>
+<p>Hosszabb távon egyszeri és havi lakossági támogatások, pályázatok, nonprofit partnerek, etikus céges szponzorok, intézményi licencek, vállalati oktatás és későbbi B2B API adhatna vegyes bevételt. A szponzor nem befolyásolhatná a pontozást vagy a hivatalos domain státuszát, és a felhasználói adatok nem lennének értékesíthetők.</p>
+<p>A lakossági alapfunkció ingyenessége nem csak társadalmi cél, hanem bizalmi alapelv. Aki éppen csalásveszélyben van, ne fizetőfalon keresztül jusson hozzá az első biztonságos lépéshez.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/18-crowdfunding-plan.html">crowdfunding terv</a>, <a href="documents/20-sustainability-model.html">fenntarthatósági modell</a>.</p>
+<h2 id="fejezet-12"><span class="section-number" aria-hidden="true">12</span><span>Marketing és társadalmi kommunikáció</span></h2>
+<p>A kommunikáció középpontjában nem a technológia, hanem az emberi helyzet állna. A fő reklámkoncepcióban egy nagymama hamis csomagküldési SMS-t kap, már megnyitná a linket, az unokája pedig megmutatja neki a szolgáltatást. Az üzenetet együtt bemásolják, a rendszer megmutatja a gyanús jeleket, majd a nagymama maga fogalmazza meg az új rutint: először ellenőriz, csak utána dönt.</p>
+<p>Ez erősebb és őszintébb kommunikáció lehet, mint technikai kifejezések vagy „AI-védelem” reklámozása. A termék értéke ugyanis nem egy algoritmus neve, hanem az, hogy az ember megáll egy veszélyes pillanatban.</p>
+<p>Az AI-videó használható storyboardhoz, stilizált illusztrációhoz vagy kiegészítő képsorhoz. Valószerű, mesterséges „áldozati vallomás” viszont hitelességi és etikai problémát okozna. A mesterséges szereplőt vagy hangot jelezni kell, a magyar kiejtést embernek kell ellenőriznie, és az arc- vagy hanghasonlóságot jogilag is vizsgálni kell.</p>
+<p>A videóban lehetőleg valódi képernyőfelvétel mutatná a működő szolgáltatást, szintetikus üzenettel és domainnel. Így a bemutató nem ígér olyat, ami még nem létezik. A film jól olvasható magyar felirattal, hang nélkül is érthető lenne.</p>
+<p>Később külön rövid történet készülhet banki ügyintézőnek kiadó csalóról, közműtartozásról, Marketplace-futárról, unokázós esetről, távoli hozzáférésről, befektetési vagy romantikus csalásról. Egyik kommunikáció sem állíthat 100%-os védelmet, és nem használhat engedély nélküli logót vagy valós áldozati történetet.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/19-marketing-workflow.html">marketing-workflow</a>.</p>
+<h2 id="fejezet-13"><span class="section-number" aria-hidden="true">13</span><span>A legfontosabb kockázatok</span></h2>
+<p>A projekt megvalósítható, de csak akkor, ha a nehézségeket nem kezeljük mellékes részletként.</p>
+<div class="table-responsive"><table class="table">
+<thead>
+<tr>
+<th>Kockázat</th>
+<th>Miért fontos?</th>
+<th>Hogyan kezelné a terv?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hamis biztonságérzet</td>
+<td>Egy csaló link „kevés gyanús jel” eredménye engedélynek tűnhet.</td>
+<td>A „biztonságos” szó tiltott; bizonytalanság és külön hivatalos ellenőrzés mindig látható.</td>
+</tr>
+<tr>
+<td>Téves negatív vagy pozitív értékelés</td>
+<td>Az első pénzügyi kárt, a második reputációs és ügyfélkárt okozhat.</td>
+<td>Fagyasztott tesztkészlet, csalástípusonkénti mérés, küszöbkalibráció, vitakezelés és visszagörgetés.</td>
+</tr>
+<tr>
+<td>Érzékeny adat kiszivárgása</td>
+<td>Az üzenet vagy URL tokent, banki és személyes adatot tartalmazhat.</td>
+<td>Memory-only feldolgozás, query-redakció, body-log tiltás, minimális provider payload és privacy teszt.</td>
+</tr>
+<tr>
+<td>Téves hivatalos domain</td>
+<td>A rendszer maga irányíthatná rossz helyre a felhasználót.</td>
+<td>Két forrás, kétfős jóváhagyás, lejárat, audit és korábbi snapshotra visszaállítás.</td>
+</tr>
+<tr>
+<td>Elavuló domain- és riasztásadat</td>
+<td>A szervezetek és domainek változnak; a frissítés folyamatos emberi munka.</td>
+<td>Kategória szerinti újraellenőrzés, stale státusz, név szerinti adatgazda és működési költségsor.</td>
+</tr>
+<tr>
+<td>Külső API- és licencfüggőség</td>
+<td>Egy szolgáltatás ára, feltétele, elérhetősége vagy kereskedelmi joga változhat.</td>
+<td>Adapteres kialakítás, jogi kapu, cache, fallback, kill switch és indulás előtti újraellenőrzés.</td>
+</tr>
+<tr>
+<td>Túl széles MVP</td>
+<td>Sok jó ötlet együtt könnyen felőrli az 1–2 fős csapatot.</td>
+<td>Tudatos scope: nincs fájl, sandbox, mobilapp vagy aktív fetch; AI opcionális, közösségi adat karanténos.</td>
+</tr>
+<tr>
+<td>Moderációs és supportteher</td>
+<td>A bejelentések, viták és károsulti kérdések gyorsan meghaladhatják a kapacitást.</td>
+<td>Limitált közösségi funkció, queue, válaszsablonok, partner vagy szerződött második reviewer, leállítókapcsoló.</td>
+</tr>
+<tr>
+<td>Idősebbek félreértik az eredményt</td>
+<td>A technikailag helyes rendszer is megbukik, ha nem világos a következő lépés.</td>
+<td>Idősekkel végzett feladatalapú teszt, köznyelv, nagy célterület, WCAG 2.2 AA és nem csak színkód.</td>
+</tr>
+<tr>
+<td>Finanszírozási bizonytalanság</td>
+<td>A fejlesztés után is folyamatos API-, adatgazdai, support- és auditköltség marad.</td>
+<td>Kampány csak tételes 12 havi tervvel, tartalékkal, fokozatos költséggel és több bevételi lábbal.</td>
+</tr>
+</tbody></table></div>
+<p>A kritikus önellenőrzés egyik legfontosabb megállapítása, hogy a technikai mag talán egyszerűbb, mint a körülötte szükséges folyamatos adat-, tartalom-, jogi és támogatási munka. Ez nem teszi értelmetlenné a projektet, de meghatározza a reális első verziót.</p>
+<p><strong>Részletes háttér:</strong> <a href="documents/24-risk-register.html">kockázati nyilvántartás</a>, <a href="documents/25-critical-review.html">Critical Review</a>.</p>
+<h2 id="fejezet-14"><span class="section-number" aria-hidden="true">14</span><span>Mi van már kidolgozva?</span></h2>
+<p>A projekt mögött nem csak egy ötletvázlat áll. Elkészült a termékdefiníció, a társadalmi probléma leírása, a célcsoportok és használati esetek, a pontos MVP-hatókör és egy magyarázható pontozási modell.</p>
+<p>Műszaki oldalon több architektúra összehasonlítása, ajánlott rendszerkép, adatfolyam és fenyegetési modell készült. Külön terv foglalkozik az adatvédelemmel, a külső szolgáltatásokkal, a hivatalos domainadatbázissal, az AI szerepével és AI nélküli működéssel.</p>
+<p>Rendelkezésre áll tesztadat-workflow, minőségmérési és hozzáférhetőségi terv, jogi ellenőrzőlista, crowdfunding- és marketingfolyamat, hosszú távú finanszírozási modell, fejlesztési roadmap, üzemeltetési és incidenskezelési terv. A kockázati nyilvántartást egy külön kritikus önellenőrzés egészíti ki, a következő technikai munkamenethez pedig pontos handoff és PoC-elfogadási szerződés készült.</p>
+<p>A részletek a <a href="documents/readme.html#navig%C3%A1ci%C3%B3">README dokumentumjegyzékéből</a> érhetők el. A dokumentáció nem helyettesíti a validációt, de lehetővé teszi, hogy a következő munkafázis ne nulláról induljon.</p>
+<h2 id="fejezet-15"><span class="section-number" aria-hidden="true">15</span><span>Összkép</span></h2>
+<p>A projektnek azért lehet értelme, mert egy valós emberi problémára nem pusztán technikai választ ad. A cél nem az, hogy egy algoritmus tévedhetetlennek mutassa magát, hanem hogy a felhasználó megálljon, megértse a gyanús jeleket, és biztonságosabb következő lépést válasszon.</p>
+<p>Az ötlet komolyabb egy egyszerű linkellenőrzőnél. Saját, kézzel ellenőrzött szervezeti adatokat, magyarázható szabálymotort, adatminimalizált külső ellenőrzést, három sürgősségi útvonalat és idősekkel validált felületet igényel. Ugyanakkor a dokumentáció tudatosan visszafogja a kezdeti ambíciót: nincs aktív weboldal-megnyitás, fájlelemzés, automatikus bejelentés vagy AI-ra épített döntés.</p>
+<p>Még szükség van célcsoport-validációra, magyar jogi és adatvédelmi szakértőre, külső biztonsági auditra, hozzáférhetőségi tesztelésre, könyvelési döntésekre, konkrét hosting- és API-szerződésekre, valamint egy második domain-reviewerre. A végleges finanszírozási összeg és több szolgáltatói döntés ezért nyitott marad.</p>
+<p>Az első reális technikai lépés a hálózatmentes URL-normalizáló PoC és a hozzá tartozó biztonsági tesztkorpusz. Ez nem a leglátványosabb kezdés, de azt bizonyítja, hogy a rendszer a legfontosabb biztonsági ígéretét valóban be tudja tartani. Erre már felelősen építhető szabálymotor, adatbázis és később felhasználói felület.</p>
+<p><strong>Aktuális projektállapot és következő technikai feladat:</strong> <a href="documents/27-next-session-handoff.html">handoff</a>, <a href="documents/26-open-questions.html">nyitott kérdések</a>.</p>
+
+    </main>
+  </div>
+  <footer class="brief-footer"><p>A bemutató a projekt részletes tervezési dokumentációjából készült. A jogi, szolgáltatói, finanszírozási és felhasználói validáció több ponton még nyitott.</p></footer>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("partner-brief");
+  const links = [...root.querySelectorAll("[data-section-link]")];
+  const headings = links.map((link) => document.getElementById(link.dataset.sectionLink)).filter(Boolean);
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const available = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const progress = Math.min(100, Math.max(0, (doc.scrollTop / available) * 100));
+    root.style.setProperty("--brief-progress", progress + "%");
+  };
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!visible) return;
+    links.forEach((link) => link.setAttribute("aria-current", String(link.dataset.sectionLink === visible.target.id)));
+  }, { rootMargin: "-10% 0px -78% 0px" });
+  headings.forEach((heading) => observer.observe(heading));
+  document.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+})();
+</script>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

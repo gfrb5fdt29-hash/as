@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Magyarázható kockázati pontozás – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Magyarázható kockázati pontozás · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/05-risk-scoring.md</span></div>
+<h1 id="magyarazhato-kockazati-pontozas">Magyarázható kockázati pontozás</h1>
+<h2 id="modell">Modell</h2>
+<p>A motor szabályokból álló, verziózott evidence graphot épít. Egy észlelés mezői: <code>rule_id</code>, <code>family</code>, <code>raw_weight</code>, <code>confidence</code> (0–1), <code>evidence</code>, <code>method</code>, <code>user_explanation_hu</code>, <code>action_id</code>, <code>source_timestamp</code>. A megjelenített pontszám nem AI-vélemény.</p>
+<p><code>hozzájárulás = raw_weight × confidence × freshness_factor</code>, majd családonkénti plafon és korrelációs deduplikáció alkalmazandó. A pozitív (kockázatcsökkentő) jelek soha nem törölhetnek azonnali blokkoló jelet.</p>
+<h2 id="kezdeti-szabalykatalogus">Kezdeti szabálykatalógus</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th align="right">Család</th>
+<th align="right">Súly</th>
+<th>Jel és magyarázat</th>
+<th align="right">Bizonyosság</th>
+<th>Teendő</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>REP-KNOWN-001</td>
+<td align="right">reputáció</td>
+<td align="right">+100</td>
+<td>jóváhagyott külső forrás aktív veszélyként jelzi</td>
+<td align="right">1,0</td>
+<td>ne nyissa meg; incidensút</td>
+</tr>
+<tr>
+<td>ORG-MISMATCH-001</td>
+<td align="right">megszemélyesítés</td>
+<td align="right">+28</td>
+<td>márkanév szerepel, de a regisztrálható domain nem hivatalos</td>
+<td align="right">0,8–1,0</td>
+<td>külön nyissa meg a hivatalos oldalt</td>
+</tr>
+<tr>
+<td>ORG-OFFICIAL-001</td>
+<td align="right">szervezet</td>
+<td align="right">−18</td>
+<td>host jóváhagyott hivatalos domain vagy engedett aldomain</td>
+<td align="right">1,0</td>
+<td>továbbra is ellenőrizze a kérést</td>
+</tr>
+<tr>
+<td>DOM-IDN-001</td>
+<td align="right">domain</td>
+<td align="right">+18</td>
+<td>punycode/kevert írásrendszer megtévesztő lehet</td>
+<td align="right">0,6–0,9</td>
+<td>olvassa el a valódi domaint</td>
+</tr>
+<tr>
+<td>DOM-TYPO-001</td>
+<td align="right">domain</td>
+<td align="right">+20</td>
+<td>közismert domainhez kis szerkesztési távolság</td>
+<td align="right">0,6–0,9</td>
+<td>ne kattintson az üzenetből</td>
+</tr>
+<tr>
+<td>DOM-AGE-001</td>
+<td align="right">domain</td>
+<td align="right">+14</td>
+<td>RDAP alapján 30 napnál fiatalabb</td>
+<td align="right">0,9</td>
+<td>fokozott ellenőrzés</td>
+</tr>
+<tr>
+<td>DOM-IP-001</td>
+<td align="right">domain</td>
+<td align="right">+18</td>
+<td>domain helyett IP-literal</td>
+<td align="right">1,0</td>
+<td>ne adjon meg adatot</td>
+</tr>
+<tr>
+<td>URL-USERINFO-001</td>
+<td align="right">URL</td>
+<td align="right">+20</td>
+<td><code>@</code> előtti megtévesztő felhasználói rész</td>
+<td align="right">1,0</td>
+<td>a <code>@</code> utáni host a cél</td>
+</tr>
+<tr>
+<td>URL-PORT-001</td>
+<td align="right">URL</td>
+<td align="right">+8</td>
+<td>szokatlan explicit port</td>
+<td align="right">1,0</td>
+<td>ne nyissa meg</td>
+</tr>
+<tr>
+<td>URL-SHORT-001</td>
+<td align="right">URL</td>
+<td align="right">+12</td>
+<td>ismert rövidítő; cél az MVP-ben nem követhető</td>
+<td align="right">0,9</td>
+<td>kérjen közvetlen hivatalos linket</td>
+</tr>
+<tr>
+<td>URL-PATH-LOGIN-001</td>
+<td align="right">URL</td>
+<td align="right">+6</td>
+<td>login/fizetés/adatfrissítés kifejezés az útvonalban</td>
+<td align="right">0,6</td>
+<td>ellenőrizze a domaint</td>
+</tr>
+<tr>
+<td>URL-SECRET-001</td>
+<td align="right">privacy</td>
+<td align="right">+10</td>
+<td>token/jelszó-jellegű query paraméter</td>
+<td align="right">0,8</td>
+<td>ne ossza tovább; token visszavonása</td>
+</tr>
+<tr>
+<td>TXT-URGENCY-001</td>
+<td align="right">nyelv</td>
+<td align="right">+8</td>
+<td>azonnali cselekvésre sürget</td>
+<td align="right">0,7–0,9</td>
+<td>álljon meg és ellenőrizzen</td>
+</tr>
+<tr>
+<td>TXT-THREAT-001</td>
+<td align="right">nyelv</td>
+<td align="right">+12</td>
+<td>zárolással/kikapcsolással/hatósággal fenyeget</td>
+<td align="right">0,7–0,9</td>
+<td>külön csatornán ellenőrizzen</td>
+</tr>
+<tr>
+<td>TXT-CREDENTIAL-001</td>
+<td align="right">adatbekérés</td>
+<td align="right">+25</td>
+<td>jelszót, PIN-t vagy egyszer használatos kódot kér</td>
+<td align="right">0,9</td>
+<td>ne adja meg</td>
+</tr>
+<tr>
+<td>TXT-CARD-001</td>
+<td align="right">adatbekérés</td>
+<td align="right">+24</td>
+<td>teljes kártyaadatot kér üzenetes linken</td>
+<td align="right">0,9</td>
+<td>bank hivatalos csatornája</td>
+</tr>
+<tr>
+<td>TXT-SAFEACC-001</td>
+<td align="right">fizetés</td>
+<td align="right">+38</td>
+<td>„biztonságos számlára” utalást kér</td>
+<td align="right">0,95</td>
+<td>bontsa a kapcsolatot, hívja bankját</td>
+</tr>
+<tr>
+<td>TXT-REMOTE-001</td>
+<td align="right">hozzáférés</td>
+<td align="right">+38</td>
+<td>távoli hozzáférési program telepítését kéri</td>
+<td align="right">0,95</td>
+<td>ne telepítse; már telepítette út</td>
+</tr>
+<tr>
+<td>TXT-CRYPTO-001</td>
+<td align="right">fizetés</td>
+<td align="right">+18</td>
+<td>kriptó/ajándékkártya mint kötelező fizetés</td>
+<td align="right">0,8</td>
+<td>ne fizessen</td>
+</tr>
+<tr>
+<td>TXT-PRIZE-001</td>
+<td align="right">ajánlat</td>
+<td align="right">+14</td>
+<td>váratlan, aránytalan nyeremény/visszatérítés</td>
+<td align="right">0,75</td>
+<td>hivatalos csatornán ellenőrizzen</td>
+</tr>
+<tr>
+<td>TXT-PARCEL-001</td>
+<td align="right">forgatókönyv</td>
+<td align="right">+12</td>
+<td>kis újrakézbesítési díj és adatbekérés</td>
+<td align="right">0,75</td>
+<td>futár saját app/oldal</td>
+</tr>
+<tr>
+<td>TXT-GRAMMAR-001</td>
+<td align="right">nyelv</td>
+<td align="right">+3</td>
+<td>nyelvi anomália</td>
+<td align="right">0,5</td>
+<td>csak kiegészítő jel</td>
+</tr>
+</tbody></table></div>
+<h2 id="deduplikacio-es-ellentmondasok">Deduplikáció és ellentmondások</h2>
+<ul>
+<li><code>TXT-CREDENTIAL</code>, <code>TXT-CARD</code> és általános <code>TXT-PII</code> ugyanazon mondatrészből csak a legnagyobb súllyal számít; a többi magyarázatként megmarad.</li>
+<li>Typosquat és homográf ugyanarra a karakterkülönbségre <code>domain_deception</code> klaszterben legfeljebb 30 pont.</li>
+<li>Nyelvi család plafon 45, URL-struktúra 45, domainéletkor/reputáció 100; ismert veszélyes találat külön override.</li>
+<li>Hivatalos domain csökkentheti a strukturális kockázatot, de kompromittált domain-reputációt, tokenkérést vagy szokatlan üzleti kérést nem semlegesít.</li>
+<li>Külső <code>not found</code> semleges, nem negatív pont.</li>
+</ul>
+<h2 id="szintek">Szintek</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Szint</th>
+<th align="right">Normál pontsáv</th>
+<th>Override</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kevés gyanús jel</td>
+<td align="right">0–19</td>
+<td>nincs</td>
+</tr>
+<tr>
+<td>Óvatosság szükséges</td>
+<td align="right">20–39</td>
+<td>kritikus ellenőrzés kimaradt</td>
+</tr>
+<tr>
+<td>Magas kockázat</td>
+<td align="right">40–79</td>
+<td><code>TXT-SAFEACC</code>, <code>TXT-REMOTE</code>, hitelesítőadat + domaineltérés</td>
+</tr>
+<tr>
+<td>Ismerten veszélyes</td>
+<td align="right">80–100</td>
+<td>friss, jóváhagyott reputációs találat</td>
+</tr>
+</tbody></table></div>
+<p>A negatív összeg 0-ra, a pozitív 100-ra vágandó. A küszöbök <strong>hipotézisek</strong>, kalibráció előtt nem teljesítményígéretek.</p>
+<h2 id="kalibracio">Kalibráció</h2>
+<p>Fagyasztott test seten mérjük a precision/recall értékeket csalástípusonként és szervezetenként. Küszöböt úgy választunk, hogy súlyos forgatókönyveknél a hamis negatív költsége nagyobb legyen, de a „ismerten veszélyes” címke kizárólag megbízható találatból jöhessen. Minden változás <code>ruleset_version</code>, changelog, reviewer és visszagörgethető release.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#modell">Modell</a></li><li><a href="#kezdeti-szabalykatalogus">Kezdeti szabálykatalógus</a></li><li><a href="#deduplikacio-es-ellentmondasok">Deduplikáció és ellentmondások</a></li><li><a href="#szintek">Szintek</a></li><li><a href="#kalibracio">Kalibráció</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

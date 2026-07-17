@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Magyar csalásellenőrző – tervezési repository – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Magyar csalásellenőrző – tervezési repository · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: README.md</span></div>
+<h1 id="magyar-csalasellenorzo-tervezesi-repository">Magyar csalásellenőrző – tervezési repository</h1>
+<blockquote>
+<p>Másold be. Ellenőrizd. Csak utána dönts.</p>
+</blockquote>
+<p>Ez a repository egy magyar nyelvű, laikusoknak és különösen idősebb felhasználóknak szánt csalásellenőrző webszolgáltatás fejlesztésre kész terve. A tényleges csalásellenőrző termék még nincs implementálva és a terv nem ígér 100%-os felismerést. A dokumentációhoz telepíthető, offline mobil PWA tartozik.</p>
+<h2 id="vezetoi-osszefoglalo">Vezetői összefoglaló</h2>
+<ul>
+<li>Az MVP URL-t és SMS/e-mail-szöveget elemez, de a gyanús weboldalt <strong>nem nyitja meg</strong>, nem futtat JavaScriptet és nem tölt le fájlt.</li>
+<li>Az eredmény négy óvatos kockázati szint egyike; a „biztonságos” minősítés tiltott.</li>
+<li>A döntés determinisztikus szabályokra, kézzel ellenőrzött szervezeti adatokra és – jogilag megfelelő szerződés után – külső reputációs találatokra épül. AI nélkül is teljes alapútvonal működik.</li>
+<li>A teljes bemásolt szöveg alapértelmezésben csak memóriában él; a logok és külső hívások adatminimalizáltak.</li>
+<li>Ajánlott architektúra: EU-régiós, moduláris TypeScript-monolit, PostgreSQL, rövid TTL-ű cache és külön worker-folyamat; később szétválasztható B2B API-vá.</li>
+<li>A legelső PoC az URL-kanonizálás és a „semmilyen felhasználói URL-re nincs hálózati kapcsolat” invariáns ellenőrzése.</li>
+</ul>
+<h2 id="navigacio">Navigáció</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Téma</th>
+<th>Dokumentum</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Projekt, társadalmi cél, célcsoport</td>
+<td><a href="00-project-overview.html">00</a>, <a href="01-problem-and-social-impact.html">01</a>, <a href="02-user-groups-and-use-cases.html">02</a></td>
+</tr>
+<tr>
+<td>Követelmények és MVP</td>
+<td><a href="03-product-requirements.html">03</a>, <a href="04-mvp-scope.html">04</a></td>
+</tr>
+<tr>
+<td>Pontozás</td>
+<td><a href="05-risk-scoring.html">05</a></td>
+</tr>
+<tr>
+<td>Architektúra és adatfolyam</td>
+<td><a href="06-system-architecture-options.html">06</a>, <a href="07-recommended-architecture.html">07</a>, <a href="08-data-flow.html">08</a></td>
+</tr>
+<tr>
+<td>Biztonság és adatvédelem</td>
+<td><a href="09-threat-model.html">09</a>, <a href="10-data-protection.html">10</a></td>
+</tr>
+<tr>
+<td>Külső szolgáltatások és domainadatbázis</td>
+<td><a href="11-external-services.html">11</a>, <a href="12-official-domain-database.html">12</a></td>
+</tr>
+<tr>
+<td>AI és tesztadat</td>
+<td><a href="13-ai-usage-and-fallback.html">13</a>, <a href="14-test-data-workflow.html">14</a></td>
+</tr>
+<tr>
+<td>Minőség, UX, jog</td>
+<td><a href="15-testing-and-quality.html">15</a>, <a href="16-accessibility-and-ux.html">16</a>, <a href="17-legal-checklist.html">17</a></td>
+</tr>
+<tr>
+<td>Kampány, marketing, fenntarthatóság</td>
+<td><a href="18-crowdfunding-plan.html">18</a>, <a href="19-marketing-workflow.html">19</a>, <a href="20-sustainability-model.html">20</a></td>
+</tr>
+<tr>
+<td>Roadmap és üzemeltetés</td>
+<td><a href="21-development-roadmap.html">21</a>, <a href="22-operational-model.html">22</a>, <a href="23-incident-response.html">23</a></td>
+</tr>
+<tr>
+<td>Kockázatok és kritika</td>
+<td><a href="24-risk-register.html">24</a>, <a href="25-critical-review.html">25</a></td>
+</tr>
+<tr>
+<td>Nyitott kérdések és átadás</td>
+<td><a href="26-open-questions.html">26</a>, <a href="27-next-session-handoff.html">27</a></td>
+</tr>
+<tr>
+<td>MVP utáni funkciók tételes értékelése</td>
+<td><a href="28-post-mvp-backlog.html">28</a></td>
+</tr>
+<tr>
+<td>Sürgősségi teendőtartalom</td>
+<td><a href="29-emergency-guidance-content.html">29</a></td>
+</tr>
+<tr>
+<td>Közérthető projektbemutató</td>
+<td><a href="../index.html">Megnyitás</a></td>
+</tr>
+<tr>
+<td>Telepíthető offline mobilbemutató</td>
+<td><a href="../index.html">PWA indítása</a>, <a href="mobile-pwa.html">használati útmutató</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="statusz">Státusz</h2>
+<p>A tervezési csomag elkészült. Fejlesztés csak a <a href="plan.html">PLAN.md</a> döntési kapui után induljon. Minden időérzékeny állítást indulás és szerződéskötés előtt újra kell ellenőrizni.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#vezetoi-osszefoglalo">Vezetői összefoglaló</a></li><li><a href="#navigacio">Navigáció</a></li><li><a href="#statusz">Státusz</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

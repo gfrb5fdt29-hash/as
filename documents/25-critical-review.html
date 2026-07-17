@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Kritikus önellenőrzés – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Kritikus önellenőrzés · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/25-critical-review.md</span></div>
+<h1 id="kritikus-onellenorzes">Kritikus önellenőrzés</h1>
+<h2 id="osszegzes">Összegzés</h2>
+<p>Az első terv legnagyobb gyengesége nem az architektúra, hanem a termékígéret és a folyamatos adat-/tartalommunka alulbecslése. Egy URL- és szövegelemző technikailag elkészíthető 1–2 fejlesztővel, de a hiteles domainadatbázis, licencek, téves minősítések, idősekkel végzett tesztelés, support és 12 havi üzem folyamatos kapacitást kér. A legveszélyesebb tévedés az lenne, ha a „kevés gyanús jel” biztonsági jóváhagyásnak tűnne.</p>
+<h2 id="megallapitasok">Megállapítások</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Probléma</th>
+<th>Valószínűség</th>
+<th>Hatás</th>
+<th>Prioritás</th>
+<th>Javítás</th>
+<th>Időzítés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Az MVP még mindig széles: registry, admin, external API, közösségi funkció, AI és három vészút</td>
+<td>magas</td>
+<td>csúszás/gyenge minőség</td>
+<td>Kritikus</td>
+<td>AI opcionális; közösségi funkció csak karantén; registry első 6 kategória; egy reputációs adapter</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="04-mvp-scope.html">scope-ba</a></td>
+</tr>
+<tr>
+<td>Hamis negatív eredmény a felhasználóban „engedélyt” hoz létre</td>
+<td>magas</td>
+<td>pénzügyi kár</td>
+<td>Kritikus</td>
+<td>„biztonságos” tiltás, uncertainty, first action, FN-prioritás, usability test</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="05-risk-scoring.html">pontozás/UX</a>, <a href="16-accessibility-and-ux.html">UX</a></td>
+</tr>
+<tr>
+<td>A domainkor/typosquat heuristika új legitim szolgáltatást büntet</td>
+<td>magas</td>
+<td>reputációs kár</td>
+<td>Magas</td>
+<td>családi plafon, confidence, hivatalos evidence, „óvatosság” nem „csalás”</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>A no-fetch ígéret egy későbbi redirect/fetch funkcióval észrevétlenül sérülhet</td>
+<td>közepes</td>
+<td>SSRF/kompromittálás</td>
+<td>Kritikus</td>
+<td>process-level egress deny, invariáns teszt, új threat-model kapu</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="07-recommended-architecture.html">architecture/threat</a>, <a href="09-threat-model.html">09</a></td>
+</tr>
+<tr>
+<td>RDAP nem egységes; domain age hiányos vagy félreérthető</td>
+<td>magas</td>
+<td>téves pont</td>
+<td>Magas</td>
+<td>hiány semleges, registryenként adapter/cache/ToS, confidence</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>Web Risk teljes URI privacy-kockázata ellentétes lehet a privacy-first ígérettel</td>
+<td>közepes</td>
+<td>adatvédelmi incidens</td>
+<td>Kritikus</td>
+<td>query redakció, tokenes URL tiltás, szerződés/DPIA; szükség esetén domain/local-only beta</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="11-external-services.html">external/dataflow</a>, <a href="08-data-flow.html">08</a></td>
+</tr>
+<tr>
+<td>URLhaus nem phishing feed, mégis túlértékelhető</td>
+<td>közepes</td>
+<td>téves coverage-érzet</td>
+<td>Magas</td>
+<td>csak malware-jelként, a kimaradt phishing coverage látható</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="11-external-services.html">matrixba</a></td>
+</tr>
+<tr>
+<td>VirusTotal public API licence és adatbeküldés nem illik a termékhez</td>
+<td>magas</td>
+<td>jogi/privacy</td>
+<td>Magas</td>
+<td>enterprise szerződésig halasztás</td>
+<td>MVP után – <strong>átvezetve</strong> <a href="11-external-services.html">matrixba</a></td>
+</tr>
+<tr>
+<td>AI redakció hibázhat és prompt injection túlélheti</td>
+<td>magas</td>
+<td>adat-/bizalmi kár</td>
+<td>Kritikus</td>
+<td>AI nélkül teljes út, no-tools, evidence-only, schema/DLP; full text tilos</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="13-ai-usage-and-fallback.html">AI tervbe</a></td>
+</tr>
+<tr>
+<td>Determinisztikus magyar nyelvi szabályok dialektusra és új csalásokra gyengék</td>
+<td>magas</td>
+<td>FN/FP</td>
+<td>Magas</td>
+<td>rendszeres corpus update, abstain, pattern metrics; későbbi ML csak külön gate</td>
+<td>MVP előtt és folyamatos</td>
+</tr>
+<tr>
+<td>30 csaló + 20 legitim minta statisztikailag kevés</td>
+<td>biztos</td>
+<td>hamis pontosság</td>
+<td>Kritikus</td>
+<td>minimum csak induló seed; release-re 100+ és confidence interval, külső review</td>
+<td>MVP előtt – küszöb átvezetve <a href="04-mvp-scope.html">scope/quality</a>, <a href="15-testing-and-quality.html">15</a></td>
+</tr>
+<tr>
+<td>Tesztadat forrásjoga és személyes adat redakciója nehezebb a vártnál</td>
+<td>magas</td>
+<td>jogi/privacy</td>
+<td>Magas</td>
+<td>provenance, license notes, karantén, kétlépcsős review</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>Saját domainregistry folyamatos emberi munkája alulbecsült</td>
+<td>magas</td>
+<td>elavulás/téves jóváhagyás</td>
+<td>Kritikus</td>
+<td>P0 szűkítés, expiry, owner, review capacity a budgetben</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="12-official-domain-database.html">registry/ops</a>, <a href="22-operational-model.html">22</a></td>
+</tr>
+<tr>
+<td>Kétfős jóváhagyás egyfős projektben nem mindig reális</td>
+<td>magas</td>
+<td>vagy blokkolás, vagy kontrollvesztés</td>
+<td>Magas</td>
+<td>szerződött második reviewer/partner, P0-n kötelező; költségsor</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>„EU régió” nem jelenti automatikusan, hogy nincs harmadik országbeli hozzáférés</td>
+<td>közepes</td>
+<td>GDPR transzfer</td>
+<td>Magas</td>
+<td>DPA/subprocessor/SCC/remote access review, nem csak region selector</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>Moduláris monolit könnyen összecsúszik, worker user inputtal kap hálózatot</td>
+<td>közepes</td>
+<td>security/újraírás</td>
+<td>Magas</td>
+<td>package boundary, adapter contract, külön process/service account/egress</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>Rate limit blokkolhat közös intézményi/NAT IP-ről időseket</td>
+<td>közepes</td>
+<td>hozzáférhetőség</td>
+<td>Magas</td>
+<td>IP+session kombináció, soft throttle, accessible challenge, support bypass</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>WCAG AA önmagában nem biztosít kognitív érthetőséget</td>
+<td>magas</td>
+<td>célcsoport sikertelen</td>
+<td>Kritikus</td>
+<td>idősekkel co-design és task-based exit, B1–B2 microcopy</td>
+<td>MVP előtt – <strong>átvezetve</strong> <a href="16-accessibility-and-ux.html">UX/quality</a>, <a href="15-testing-and-quality.html">15</a></td>
+</tr>
+<tr>
+<td>Vészút jogi/pénzügyi tanácsnak tűnhet vagy gyorsan elavul</td>
+<td>közepes</td>
+<td>kár/felelősség</td>
+<td>Magas</td>
+<td>hivatalos forrás, dátum, jogi review, organisation-neutral first step</td>
+<td>MVP előtt, negyedévente</td>
+</tr>
+<tr>
+<td>Crowdfunding keresletet nem bizonyít; célösszeg könnyen alacsony</td>
+<td>magas</td>
+<td>projektleállás</td>
+<td>Kritikus</td>
+<td>G4 előtt nincs kampány, tételes cash flow, 20% tartalék, minimum viable outcome</td>
+<td>kampány előtt – <strong>átvezetve</strong> <a href="18-crowdfunding-plan.html">18</a></td>
+</tr>
+<tr>
+<td>4fund KYC/célverifikáció/adózás késleltethet kifizetést</td>
+<td>közepes</td>
+<td>cash flow</td>
+<td>Magas</td>
+<td>korai onboarding, dokumentumok, könyvelő, feltételek újraellenőrzése</td>
+<td>kampány előtt</td>
+</tr>
+<tr>
+<td>Szponzorfüggetlenség cél (&lt;35%) induláskor irreális lehet</td>
+<td>közepes</td>
+<td>finanszírozási hiány</td>
+<td>Közepes</td>
+<td>célként jelölni, átmeneti kivétel public disclosure/board approval mellett</td>
+<td>MVP után</td>
+</tr>
+<tr>
+<td>Support/moderáció és téves címke vita meghaladhatja az 1–2 főt</td>
+<td>magas</td>
+<td>burnout/SLA-hiba</td>
+<td>Kritikus</td>
+<td>community cap, queue, sablon, partner, budget driver, kill switch</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>99,5% saját SLO és 4 h RTO részmunkaidős ügyelettel túl optimista</td>
+<td>közepes</td>
+<td>megszegett ígéret</td>
+<td>Magas</td>
+<td>béta alatt „cél”, rota és mérés után publikus SLO</td>
+<td>indulás előtt</td>
+</tr>
+<tr>
+<td>Log nélküli privacy és incidensvizsgálhatóság ütközik</td>
+<td>közepes</td>
+<td>vak security</td>
+<td>Magas</td>
+<td>strukturált esemény, HMAC/session pszeudonim, durva metrika, 30 napos limit</td>
+<td>MVP előtt</td>
+</tr>
+<tr>
+<td>Trendriport re-identifikálhat ritka eseteket</td>
+<td>közepes</td>
+<td>privacy/reputáció</td>
+<td>Magas</td>
+<td>csak aggregált, minimum cellaméret, DPIA; későbbi fázis</td>
+<td>MVP után</td>
+</tr>
+<tr>
+<td>Biztosítás nem biztos, hogy fedi a téves security értékelést</td>
+<td>közepes</td>
+<td>pénzügyi</td>
+<td>Magas</td>
+<td>specialist quote és exclusion review</td>
+<td>nyilvános indulás előtt</td>
+</tr>
+</tbody></table></div>
+<h2 id="javitasok-a-review-utan">Javítások a review után</h2>
+<p>A scope-ot szűkítettük, az AI-t és közösségi reputációt leválasztottuk a kritikus útról, a no-fetch invariánst process-level egress kontrollal erősítettük, a reputációs szolgáltatások licence/privacy külön kaput kaptak, a kis tesztkészletből származó százalékokat confidence intervalhoz kötöttük, és a kampányt csak auditált demó után engedjük.</p>
+<h2 id="megmarado-kenyelmetlen-igazsag">Megmaradó kényelmetlen igazság</h2>
+<p>A terv csak akkor tartható, ha a tulajdonos hajlandó kisebb, kevésbé látványos első verziót kiadni: jó URL-feldolgozás, limitált magyar szabályok, kevés hiteles szervezet, óvatos eredmény. Az „AI mindent felismer” vagy „országos domainadatbázis indulásra” narratíva szakmailag nem védhető.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#osszegzes">Összegzés</a></li><li><a href="#megallapitasok">Megállapítások</a></li><li><a href="#javitasok-a-review-utan">Javítások a review után</a></li><li><a href="#megmarado-kenyelmetlen-igazsag">Megmaradó kényelmetlen igazság</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

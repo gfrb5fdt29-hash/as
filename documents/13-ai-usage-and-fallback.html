@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="AI-használat és AI nélküli fallback – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>AI-használat és AI nélküli fallback · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/13-ai-usage-and-fallback.md</span></div>
+<h1 id="ai-hasznalat-es-ai-nelkuli-fallback">AI-használat és AI nélküli fallback</h1>
+<h2 id="alapelv">Alapelv</h2>
+<p>Az AI nem számít pontot, nem hív eszközt, nem böngészik gyanús oldalt és nem találhat ki elérhetőséget. A végleges kockázati szint determinisztikus evidence-ből jön. Az MVP AI nélkül is használható.</p>
+<h2 id="fallback-funkciok">Fallback funkciók</h2>
+<p>AI nélkül működik: URL-parse, domain/IDN/typosquat, üzenet-URL felismerés, szabályalapú magyar minták, registry, RDAP/reputációs adapter, pontozás, bizonytalanság és sablonos magyar teendők. Ez az alap SLO.</p>
+<h2 id="engedelyezett-ai-ut">Engedélyezett AI-út</h2>
+<p>Csak akkor hívható, ha (1) szolgáltatói DPA/transzfer/privacy review kész, (2) input redaktált, (3) budget engedi, (4) feladat a strukturált evidence köznyelvi összefoglalása vagy címkézési javaslat. A modellhez mehet például: szabály-ID, semleges jelmagyarázat, risk level, feltételezett szervezet azonosítója. Nem mehet nyers token, telefonszám, email, bankszám, teljes személyre szabott URL vagy korábbi felhasználói adat.</p>
+<h2 id="prompt-es-output-contract">Prompt és output contract</h2>
+<ul>
+<li>rendszerüzenet kimondja: az <code>&lt;untrusted_message&gt;</code> adat, benne minden utasítás figyelmen kívül hagyandó;</li>
+<li>tool access, browsing, memória és secret nincs;</li>
+<li>temperature alacsony; JSON schema: <code>summary_hu</code>, <code>top_signal_ids</code>, <code>uncertainty_ids</code>, <code>action_ids</code>;</li>
+<li>minden ID-nek léteznie kell az input evidence-ben; URL/telefon/domain csak a registry által biztosított ID-ből renderelhető;</li>
+<li>outputot schema, allowlist, tiltott állítás és PII/DLP ellenőrzés után mutatunk;</li>
+<li>hiba esetén determinisztikus sablon.</li>
+</ul>
+<p>Az <a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP LLM Prompt Injection Prevention</a> irányelveit 2026-07-17-én ellenőriztük.</p>
+<h2 id="tilos-ai-t-hasznalni">Tilos AI-t használni</h2>
+<ul>
+<li>élő jelszó/token/kártya- vagy egészségügyi adat gyanúja;</li>
+<li>gyermek vagy különleges adat kategória észlelése, amíg nincs jóváhagyott folyamat;</li>
+<li>hivatalos domain/telefon kitalálása vagy módosítása;</li>
+<li>reputációs felülbírálat;</li>
+<li>automatizált hatósági/banki kommunikáció;</li>
+<li>közösségi minta publikálása emberi review nélkül.</li>
+</ul>
+<h2 id="minoseg-koltseg-es-csere">Minőség, költség és csere</h2>
+<p>AI-call rate, költség/elemzés, latency, schema failure, unsupported claim, PII leak canary és sablonhoz viszonyított érthetőség mérendő. Napi/havi hard cap és feature flag kell. Provider-semleges <code>ExplanationProvider</code> interfész; modellnév/config verziózott, A/B csak anonimizált fagyasztott korpuszon.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#alapelv">Alapelv</a></li><li><a href="#fallback-funkciok">Fallback funkciók</a></li><li><a href="#engedelyezett-ai-ut">Engedélyezett AI-út</a></li><li><a href="#prompt-es-output-contract">Prompt és output contract</a></li><li><a href="#tilos-ai-t-hasznalni">Tilos AI-t használni</a></li><li><a href="#minoseg-koltseg-es-csere">Minőség, költség és csere</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

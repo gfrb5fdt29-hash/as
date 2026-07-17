@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Felhasználói csoportok és use case-ek – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Felhasználói csoportok és use case-ek · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/02-user-groups-and-use-cases.md</span></div>
+<h1 id="felhasznaloi-csoportok-es-use-case-ek">Felhasználói csoportok és use case-ek</h1>
+<h2 id="elsodleges-csoportok">Elsődleges csoportok</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Csoport</th>
+<th>Fő szükséglet</th>
+<th>Kockázat</th>
+<th>Tervezési válasz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>65+ felhasználó</td>
+<td>gyors, egyszerű döntéstámogatás</td>
+<td>kis betű, zsargon, túl sok választás</td>
+<td>18+ px alapbetű, egy fő CTA, lépések</td>
+</tr>
+<tr>
+<td>alacsony digitális magabiztosság</td>
+<td>„mit tegyek most?”</td>
+<td>technikai jel félreértése</td>
+<td>köznyelv, magyarázat, hivatalos csatorna</td>
+</tr>
+<tr>
+<td>segítő családtag</td>
+<td>közös ellenőrzés</td>
+<td>túlzott magabiztosság</td>
+<td>bizonytalanságok és megosztható teendők</td>
+</tr>
+<tr>
+<td>már károsult felhasználó</td>
+<td>időkritikus kármentés</td>
+<td>pánik, rossz sorrend</td>
+<td>három külön sürgősségi útvonal</td>
+</tr>
+<tr>
+<td>moderátor/adatgazda</td>
+<td>hiteles szervezeti adatok</td>
+<td>rosszindulatú vagy téves módosítás</td>
+<td>kétlépcsős jóváhagyás és audit</td>
+</tr>
+</tbody></table></div>
+<h2 id="fo-use-case-ek">Fő use case-ek</h2>
+<ol>
+<li><strong>URL ellenőrzése:</strong> a rendszer helyben parse-ol, normalizál és strukturális jeleket ad; a célhostot nem kéri le.</li>
+<li><strong>SMS/e-mail ellenőrzése:</strong> URL-ek felismerése, nyelvi minták és márkamegszemélyesítés; teljes szöveg nem marad meg.</li>
+<li><strong>Már kattintottam:</strong> oldal bezárása, további adatbevitel megállítása, eszköz- és fiókellenőrzés; nincs pánikkeltés.</li>
+<li><strong>Adatot adtam meg:</strong> adatfajtánkénti teendők; másik, megbízható eszközről jelszócsere és session-visszavonás; banki adatnál azonnali bankkontakt.</li>
+<li><strong>Fizettem/utaltam:</strong> azonnali bankkontakt hivatalos csatornán, tranzakcióadatok megőrzése, rendőrségi feljelentés mérlegelése.</li>
+<li><strong>Hivatalos szervezet ellenőrzése:</strong> csak kézzel igazolt domain és kapcsolati forrás jelenik meg, „utolsó ellenőrzés” dátummal.</li>
+<li><strong>Közösségi minta beküldése:</strong> külön, granularis hozzájárulás; előzetes automatikus maszkolás, majd moderáció.</li>
+</ol>
+<h2 id="kritikus-edge-case-ek">Kritikus edge case-ek</h2>
+<ul>
+<li>legitim, mégis sürgető fizetési emlékeztető;</li>
+<li>csaló üzenet URL nélkül vagy helyes magyarsággal;</li>
+<li>több link, köztük legitim és csaló;</li>
+<li>rövidítő, QR-ből kimásolt vagy séma nélküli URL;</li>
+<li>IDN/punycode, userinfo (<code>nev@host</code>), IP-literal, IPv6, nem szabványos port;</li>
+<li>új legitim domain, kompromittált ismert domain;</li>
+<li>bemásolt egyszer használatos token vagy személyes ügyintézési link;</li>
+<li>olyan üzenet, amely prompt injectiont tartalmaz;</li>
+<li>külső szolgáltatás kiesése vagy eltérő válasza.</li>
+</ul>
+<h2 id="fo-felhasznaloi-ut">Fő felhasználói út</h2>
+<p><code>Kezdőlap → URL vagy üzenet → adatvédelmi mikrocopy → elemzés → kockázat + jelek + bizonytalanság + 1 fő teendő → opcionális sürgősségi út</code>.</p>
+<p>Részletes képernyőterv: <a href="16-accessibility-and-ux.html">UX</a>.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#elsodleges-csoportok">Elsődleges csoportok</a></li><li><a href="#fo-use-case-ek">Fő use case-ek</a></li><li><a href="#kritikus-edge-case-ek">Kritikus edge case-ek</a></li><li><a href="#fo-felhasznaloi-ut">Fő felhasználói út</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

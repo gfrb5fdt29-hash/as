@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="A Csalásvédelmi projekt teljes, offline kereshető dokumentumtára.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <title>Dokumentumtár · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-library">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="./index.html">
+      <img src="./icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="./index.html">Bemutató</a>
+      <a class="pwa-action" href="./library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <main class="pwa-library-wrap">
+    <header class="pwa-library-hero">
+      <h1>Dokumentumtár</h1>
+      <p>A projekt teljes háttere egy helyen. A keresés és minden belső dokumentum internetkapcsolat nélkül is használható.</p>
+    </header>
+    <div class="pwa-search">
+      <label for="document-search" class="sr-only">Keresés a dokumentumokban</label>
+      <input id="document-search" type="search" inputmode="search" autocomplete="off" placeholder="Például: adatvédelem, kockázat, MVP…" data-search-input disabled>
+    </div>
+    <p class="pwa-count" data-result-count aria-live="polite">Dokumentumok betöltése…</p>
+    <div class="pwa-result-list" data-search-results></div>
+  </main>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

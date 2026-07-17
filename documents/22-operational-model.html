@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Üzemeltetési modell – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Üzemeltetési modell · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/22-operational-model.md</span></div>
+<h1 id="uzemeltetesi-modell">Üzemeltetési modell</h1>
+<h2 id="szerepek">Szerepek</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Szerep</th>
+<th>Felelősség</th>
+<th>Minimum helyettesítés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>service owner</td>
+<td>prioritás, költség, státusz</td>
+<td>board/partner</td>
+</tr>
+<tr>
+<td>technical owner</td>
+<td>release, SLO, restore, security</td>
+<td>második fejlesztő/contractor</td>
+</tr>
+<tr>
+<td>data steward</td>
+<td>registry/rules/testdata</td>
+<td>képzett reviewer</td>
+</tr>
+<tr>
+<td>incident commander</td>
+<td>incidensvezetés</td>
+<td>tech owner/service owner</td>
+</tr>
+<tr>
+<td>privacy/legal contact</td>
+<td>DSAR, breach, ToS</td>
+<td>szerződött szakértő</td>
+</tr>
+<tr>
+<td>support/moderation</td>
+<td>bejelentés, vita, kommunikáció</td>
+<td>rota</td>
+</tr>
+</tbody></table></div>
+<p>Egy személy több szerepet viselhet, de P0 domain jóváhagyás és kritikus security release nem lehet egyszemélyes.</p>
+<h2 id="slo-k-kezdeti">SLO-k (kezdeti)</h2>
+<ul>
+<li>havi elérhetőség 99,5% a publikus elemzési útvonalra;</li>
+<li>p95 teljes válasz &lt;4 s; helyi fallback &lt;1 s;</li>
+<li>P1 incidens észlelés/ack 30 perc/60 perc, javítási cél 4 óra;</li>
+<li>P0 domainhelyesbítés első válasz 1 munkanap, döntés 5 munkanap;</li>
+<li>100% napi backup siker, negyedéves restore teszt;</li>
+<li>külső API nélkül is 100% helyi alapválasz.</li>
+</ul>
+<h2 id="monitorozas">Monitorozás</h2>
+<p>RED metrikák (rate/error/duration), queue, DB/cache, adapter status/429/cost, cache hit, ruleset distribution, confidence/abstain, admin change, log redaction canary, SLO burn. Tilos nyers URL/szöveg dashboardba. Public status page csak aggregált szolgáltatási állapot.</p>
+<h2 id="release-es-valtozas">Release és változás</h2>
+<p>Trunk vagy rövid branch, kötelező review, CI: lint/type/test/fuzz smoke/SAST/SCA/secret/SBOM. Canary 5%, majd 25/100%; ruleset és app külön verzió. Migration backward compatible, előtte backup. Automatikus rollback error/SLO küszöbnél; domain/rules snapshot manuálisan is visszaállítható.</p>
+<h2 id="backup-dr">Backup/DR</h2>
+<p>DB napi full + támogatott PITR ha költség engedi; titkosított, külön account/project; cache nem backupolandó; konfiguráció IaC; secret más biztonságos backupfolyam. Restore runbook: infrastruktúra → DB → snapshot integritás → read-only smoke → forgalom. RPO 24 h/RTO 4 h kezdeti cél.</p>
+<h2 id="koltsegoperacio">Költségoperáció</h2>
+<p>Napi dashboard és 50/75/90/100% riasztás; 100%-nál fizetős adapter hard off. Dev/test elkülönített quota, budget owner, havi forecast-vs-actual. Cache TTL provider-követelmény szerint; thundering herd ellen singleflight/jitter.</p>
+<h2 id="tartalom-es-adatgazdalkodas">Tartalom és adatgazdálkodás</h2>
+<p>Heti P0 riasztás-review, havi ruleset quality review, negyedéves teljes domain/ToS/privacy és dependency review. Elavult hivatalos forrás felhasználói kockázatcsökkentést nem adhat.</p>
+<h2 id="support">Support</h2>
+<p>Nem kezelünk személyre szabott pénzügyi/jogi döntést. Makrók: „már fizettem”, „téves minősítés”, „adatvédelmi kérés”, „hivatalos szervezet helyesbítése”. Élő token/jelszó/kártyaadat érkezésekor redakció/törlés és biztonságos válasz; ticketbe ne másoljuk át.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#szerepek">Szerepek</a></li><li><a href="#slo-k-kezdeti">SLO-k (kezdeti)</a></li><li><a href="#monitorozas">Monitorozás</a></li><li><a href="#release-es-valtozas">Release és változás</a></li><li><a href="#backup-dr">Backup/DR</a></li><li><a href="#koltsegoperacio">Költségoperáció</a></li><li><a href="#tartalom-es-adatgazdalkodas">Tartalom és adatgazdálkodás</a></li><li><a href="#support">Support</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

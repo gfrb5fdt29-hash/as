@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Fenyegetési modell – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Fenyegetési modell · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/09-threat-model.md</span></div>
+<h1 id="fenyegetesi-modell">Fenyegetési modell</h1>
+<h2 id="scope-es-trust-boundary">Scope és trust boundary</h2>
+<p>Nem megbízható: böngésző inputja, közösségi bejelentés, külső API-válasz, RDAP JSON, AI-output. Megbízhatóbb, de ellenőrzendő: jóváhagyott ruleset/domain snapshot. Magas értékű célpont: API-kulcs, admin, domainadatbázis, reputációs címkék, logok és költségkeret.</p>
+<h2 id="fenyegetesek-es-kontrollok">Fenyegetések és kontrollok</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Támadás</th>
+<th>Megelőzés</th>
+<th>Detektálás/teszt</th>
+<th>Maradék kockázat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>SSRF, localhost/private/metadata</td>
+<td>nincs user-URL fetch; egress proxy statikus allowlist; adapter nem fogad URL-hostot</td>
+<td>socket/DNS mock; egress canary; OWASP SSRF tesztkorpusz</td>
+<td>provider kompromittálódhat</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>DNS rebinding/redirect</td>
+<td>user host feloldása nincs; API redirect tiltott vagy minden hop statikus allowlist</td>
+<td>redirect/rebinding integration teszt</td>
+<td>provider DNS kockázat</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>parser differential</td>
+<td>egy parser/kanonizáló modul; nyers és kanonikus külön; nincs újraparse más libbel</td>
+<td>WHATWG/RFC edge corpus, property/fuzz teszt</td>
+<td>böngészőmegjelenítés eltérhet</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>Unicode/homográf</td>
+<td>NFC, A-label/U-label megjelenítés, script-mix jel, confusable heuristika</td>
+<td>IDN korpusz</td>
+<td>fals pozitív</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>túlméretes/zip-bomb jellegű input</td>
+<td>20k karakter, 4 URL, timeout; nincs fájl</td>
+<td>load és boundary teszt</td>
+<td>elosztott DoS</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>prompt injection</td>
+<td>input csak adat; AI-nak nincs tool/secret; strukturált evidence; schema/output allowlist</td>
+<td>injekciós corpus</td>
+<td>AI szövegesen félrevezethet</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>XSS/markdown link</td>
+<td>eredmény plain text, context escaping, CSP, nincs untrusted HTML/Markdown</td>
+<td>DOM-XSS teszt</td>
+<td>framework hiba</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>SQL/injection</td>
+<td>paraméterezett lekérdezés, schema validation, least privilege</td>
+<td>SAST/DAST</td>
+<td>dependency hiba</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>rate-limit bypass/bot</td>
+<td>IP+session token bucket, edge limit, fokozatos challenge, költségkvóta</td>
+<td>anomália-riasztás</td>
+<td>NAT felhasználók blokkolása</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>API-key lopás</td>
+<td>secret manager, külön scope/környezet, rotáció, referrer nélküli server calls</td>
+<td>secret scan, usage anomaly</td>
+<td>platform compromise</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>érzékeny log</td>
+<td>központi redaktor, body logging off, canary secrets</td>
+<td>automata log-scan</td>
+<td>stack trace szivárgás</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>rosszindulatú bejelentés</td>
+<td>karantén, reputációt nem módosít, rate limit, reviewer</td>
+<td>abuse queue</td>
+<td>moderációs teher</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>téves hivatalos domain</td>
+<td>kétfős jóváhagyás, DNS/forrás cross-check, expiry, audit/rollback</td>
+<td>periodikus reverify</td>
+<td>forrás kompromittált</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>admin takeover</td>
+<td>phishing-resistant MFA, RBAC, külön origin, rövid session, no shared account</td>
+<td>login/change alerts</td>
+<td>insider</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>supply chain</td>
+<td>lockfile, pinned digest, minimal deps, SBOM, SCA, signed CI artifacts</td>
+<td>weekly scan/update SLA</td>
+<td>zero-day</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>külső API mérgezett/hibás</td>
+<td>provider confidence, provenance, stale/fresh jel, konfliktuskezelés</td>
+<td>drift és disagreement metrika</td>
+<td>forrás false positive</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>költség-DoS</td>
+<td>cache, dedup singleflight, napi/havi hard cap, adapter kill switch</td>
+<td>burn-rate alert</td>
+<td>ingyenes limit kimerül</td>
+</tr>
+</tbody></table></div>
+<p>SSRF és logolási kontrollok az <a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP SSRF Prevention</a> és <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP Logging</a> útmutatóval összhangban készüljenek (ellenőrizve: 2026-07-17).</p>
+<h2 id="abuse-es-koltsegvedelmi-profil">Abuse- és költségvédelmi profil</h2>
+<p>Kezdeti, kalibrálandó limit: anonim session 10 elemzés/10 perc és 50/nap; IP 60/óra; egy normalizált célra 1 folyamatban lévő külső hívás (<code>singleflight</code>). Captcha/Turnstile-szerű challenge csak kockázatos mintánál, akadálymentes alternatívával. 50/75/90% napi költségnél jelzés, throttle, majd fizetős adapter off. A hard cap nem érintheti a helyi szabályokat és sürgősségi oldalakat.</p>
+<h2 id="security-release-gate">Security release gate</h2>
+<ul>
+<li>egress teszt bizonyítja, hogy private, loopback, link-local, IPv6 ULA, cloud metadata és publikus user host sem érhető el;</li>
+<li>SAST/SCA/secret scan tiszta vagy dokumentált kivétel;</li>
+<li>CSP és security header teszt;</li>
+<li>admin MFA/RBAC/audit teszt;</li>
+<li>log privacy canary 0 találat;</li>
+<li>külső pentest kritikus/magas nyitott hiba nélkül.</li>
+</ul>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#scope-es-trust-boundary">Scope és trust boundary</a></li><li><a href="#fenyegetesek-es-kontrollok">Fenyegetések és kontrollok</a></li><li><a href="#abuse-es-koltsegvedelmi-profil">Abuse- és költségvédelmi profil</a></li><li><a href="#security-release-gate">Security release gate</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Probléma és társadalmi hatás – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Probléma és társadalmi hatás · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/01-problem-and-social-impact.md</span></div>
+<h1 id="problema-es-tarsadalmi-hatas">Probléma és társadalmi hatás</h1>
+<h2 id="problemahipotezis">Problémahipotézis</h2>
+<p>A csalás nem pusztán URL-technikai probléma: a sürgetés, félelem, tekintély és információs aszimmetria döntésre kényszeríti az áldozatot. A kifogástalan helyesírás nem legitimációs jel. A szolgáltatás ezért technikai jelek mellett a döntési helyzetet és a következő lépést is értékeli.</p>
+<h2 id="valtozaselmelet">Változáselmélet</h2>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;Gyanús megkeresés&quot;] --&gt; B[&quot;Megállás és bemásolás&quot;]
+  B --&gt; C[&quot;Érthető jelek és bizonytalanság&quot;]
+  C --&gt; D[&quot;Külön csatornás ellenőrzés&quot;]
+  D --&gt; E[&quot;Kevesebb kattintás, adatátadás és fizetés&quot;]
+  C --&gt; F[&quot;Hosszabb távú csalásfelismerési tudás&quot;]
+</code></pre>
+<h2 id="vart-tarsadalmi-eredmenyek">Várt társadalmi eredmények</h2>
+<ul>
+<li>több felhasználó kér segítséget fizetés előtt;</li>
+<li>a családtagok közös, szégyenítéstől mentes ellenőrzési rutint alakítanak ki;</li>
+<li>az idősek egyértelmű, cselekvésközpontú útmutatót kapnak;</li>
+<li>aggregált, személytelen trendadatok segíthetik az oktatást.</li>
+</ul>
+<h2 id="karelkerulesi-korlatok">Kárelkerülési korlátok</h2>
+<p>Az eszköz nem észleli biztosan az új, célzott vagy kompromittált legitim domaineken futó csalásokat. A rossz eredmény károkat is okozhat: hamis negatív esetben biztonságérzetet, hamis pozitív esetben reputációs és ügyfélkárt. Emiatt minden eredmény tartalmaz bizonytalanságot és külön ellenőrzési utat.</p>
+<h2 id="hatasmeres">Hatásmérés</h2>
+<ul>
+<li>tesztfeladatban biztonságos következő lépést választók aránya;</li>
+<li>„nem tudom / további ellenőrzés kell” esetek helyes kezelése;</li>
+<li>idősebb résztvevők segítség nélküli feladatsikere;</li>
+<li>önkéntes, 7 napos utánkövetésben elkerült kattintás/adatmegadás/fizetés (nem auditált önbevallásként jelölve);</li>
+<li>káresemény után a bank/rendőrség/hivatalos szervezet gyors elérésének ideje.</li>
+</ul>
+<h2 id="kutatasetika">Kutatásetika</h2>
+<p>Interjúban ne kérjünk működő jelszót, tokent, bankkártyaadatot vagy teljes személyre szabott URL-t. Áldozati történetet csak tájékozott beleegyezéssel használjunk; a szégyenítés és hibáztatás tilos.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#problemahipotezis">Problémahipotézis</a></li><li><a href="#valtozaselmelet">Változáselmélet</a></li><li><a href="#vart-tarsadalmi-eredmenyek">Várt társadalmi eredmények</a></li><li><a href="#karelkerulesi-korlatok">Kárelkerülési korlátok</a></li><li><a href="#hatasmeres">Hatásmérés</a></li><li><a href="#kutatasetika">Kutatásetika</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

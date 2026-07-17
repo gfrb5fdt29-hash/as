@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Tesztadat-workflow – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Tesztadat-workflow · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/14-test-data-workflow.md</span></div>
+<h1 id="tesztadat-workflow">Tesztadat-workflow</h1>
+<h2 id="kezdeti-minimum">Kezdeti minimum</h2>
+<p>Fejlesztés előtt legalább 30 anonimizált, forrással igazolt csaló magyar üzenet; 20 legitim banki/futár/állami/szolgáltatói üzenet; plusz mesterséges edge set: homográf, rövidítő, több link, URL nélküli csalás, legitim sürgetés, hibátlan csaló, hibás legitim, új legitim domain, kompromittált domain-szimuláció és bizonytalan eset.</p>
+<h2 id="provenance-es-jogszeruseg">Provenance és jogszerűség</h2>
+<p>Minden minta: <code>sample_id</code>, <code>source_type</code>, <code>source_url_or_case_ref</code>, <code>lawful_use_status</code>, <code>consent_id</code> ha releváns, <code>collected_at</code>, <code>redaction_version</code>, <code>label_version</code>, <code>reviewers</code>, <code>split_group</code>, <code>license_notes</code>. Nyilvános riasztásból teljes szöveg csak licencelemzés után másolható; egyébként saját rövid összefoglaló és szintetikus példa.</p>
+<h2 id="pipeline">Pipeline</h2>
+<ol>
+<li><strong>Karantén:</strong> nyers minta elkülönített, szűk hozzáférésű tárolóba, automatikus TTL-lel.</li>
+<li><strong>Automatikus redakció:</strong> email, telefon, név, cím, IBAN, kártya, ügyfél-/csomagazonosító, token, személyes URL és metaadat maszkolása típusmegőrző placeholderrel.</li>
+<li><strong>Kézi privacy review:</strong> legalább egy reviewer; különleges/nagy kockázatú adatnál kettő.</li>
+<li><strong>Címkézés:</strong> két független címkéző a csalás/legitim/bizonytalan főcímkén; vita adjudikációval.</li>
+<li><strong>Dedup:</strong> normalizált szöveg exact hash + MinHash/szemantikai hasonlóság; ugyanazon kampány egy csoport.</li>
+<li><strong>Split:</strong> kampány-/domain-/template-csoport szerint train 60%, validation 20%, test 20%; test fagyasztott és fejlesztőktől korlátozott.</li>
+<li><strong>Release:</strong> manifest, dataset card, ismert torzítások, hash és changelog.</li>
+</ol>
+<h2 id="cimkek">Címkék</h2>
+<p>Fő: legitim, csalás, valószínűleg csalás, bizonytalan. Típus: adathalászat, megszemélyesítés, csomag, bank, Marketplace, közmű, befektetés, kripto, romantikus, tech support, unokázós, hatósági, távoli hozzáférés. Kiegészítő: URL-jelenlét, sürgetés, fenyegetés, credential/payment/PII request, szervezet, forrásbizonyosság.</p>
+<h2 id="redakcios-elv">Redakciós elv</h2>
+<p><code>Kedves Kovács Anna</code> → <code>Kedves [NÉV_1]</code>; token → <code>[TOKEN]</code>; domainnél a biztonsági jel megőrzéséhez kontrollált szintetikus csere. A visszafejthető mapping csak karanténban, ha egyáltalán szükséges; elfogadott tesztkészletben nincs.</p>
+<h2 id="hibajavitas">Hibajavítás</h2>
+<p>Label issue nyitása, érintett split/eredmények impact elemzése, új review, semver dataset verzió, régi mérés invalidálásának jelzése. Tesztadat nem írható át csendben.</p>
+<h2 id="tiltas">Tiltás</h2>
+<p>Működő adathalász linket tesztben aktívvá tenni, automatikusan meglátogatni vagy harmadik fél scannerébe küldeni tilos. <code>example.test</code>/reserved domain és mock adapter használható.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#kezdeti-minimum">Kezdeti minimum</a></li><li><a href="#provenance-es-jogszeruseg">Provenance és jogszerűség</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#cimkek">Címkék</a></li><li><a href="#redakcios-elv">Redakciós elv</a></li><li><a href="#hibajavitas">Hibajavítás</a></li><li><a href="#tiltas">Tiltás</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

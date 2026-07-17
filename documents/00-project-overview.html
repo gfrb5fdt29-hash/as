@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Projektáttekintés – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Projektáttekintés · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/00-project-overview.md</span></div>
+<h1 id="projektattekintes">Projektáttekintés</h1>
+<h2 id="termekdefinicio">Termékdefiníció</h2>
+<p>A szolgáltatás megszakítja a csalók által létrehozott sürgetett döntési helyzetet. A felhasználó URL-t vagy üzenetet másol be, majd közérthető magyar kockázati szintet, bizonyítékokat, bizonytalanságokat és sorrendezett teendőket kap.</p>
+<p><strong>Értékajánlat:</strong> kevesebb impulzív kattintás, adatmegadás és fizetés; több, külön csatornán végzett hivatalos ellenőrzés.</p>
+<h2 id="nem-cel">Nem cél</h2>
+<ul>
+<li>nem vírusirtó, böngésző-sandbox vagy hatóság;</li>
+<li>nem igazolja, hogy egy oldal „biztonságos”;</li>
+<li>nem nyitja meg a beküldött oldalt;</li>
+<li>nem helyettesíti a bankot, rendőrséget, NKI-t, ügyvédet vagy adatvédelmi szakértőt;</li>
+<li>nem tárol bizonyítékot automatikusan és nem tesz automatikus bejelentést.</li>
+</ul>
+<h2 id="sikerkriterium">Sikerkritérium</h2>
+<p>A fő termék-KPI nem a találati arány önmagában, hanem az, hogy a tesztalany a bemásolástól számított két percen belül meg tudja nevezni a következő biztonságos lépést. A hamis biztonságérzet csökkentése elsőbbséget élvez a látványos pontossági mutatóval szemben.</p>
+<h2 id="termekelvek">Termékelvek</h2>
+<ol>
+<li>Bizonytalanság láthatóvá tétele.</li>
+<li>Adatminimalizálás az adatfolyam minden pontján.</li>
+<li>Determinisztikus alapútvonal; AI csak korlátozott segédréteg.</li>
+<li>Nincs aktív kapcsolat a gyanús céloldallal az MVP-ben.</li>
+<li>Szponzor, márka vagy bejelentő nem befolyásolhatja a pontozást.</li>
+<li>A lakossági alapfunkció ingyenes marad.</li>
+</ol>
+<h2 id="tulajdonosi-modell">Tulajdonosi modell</h2>
+<p>Induláskor 1 termék-/fejlesztési felelős és 1 részmunkaidős adat-/tartalomfelelős reális. Külső szakértelem szükséges privacy/jog, pentest, hozzáférhetőségi kutatás és könyvelés terén. A végleges jogi személy, adatkezelő és kampányszervező <a href="26-open-questions.html">nyitott döntés</a>.</p>
+<p>Kapcsolódó dokumentumok: <a href="03-product-requirements.html">követelmények</a>, <a href="04-mvp-scope.html">MVP</a>, <a href="21-development-roadmap.html">roadmap</a>.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#termekdefinicio">Termékdefiníció</a></li><li><a href="#nem-cel">Nem cél</a></li><li><a href="#sikerkriterium">Sikerkritérium</a></li><li><a href="#termekelvek">Termékelvek</a></li><li><a href="#tulajdonosi-modell">Tulajdonosi modell</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

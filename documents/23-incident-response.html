@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Incidenskezelési terv – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Incidenskezelési terv · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/23-incident-response.md</span></div>
+<h1 id="incidenskezelesi-terv">Incidenskezelési terv</h1>
+<h2 id="sulyossag">Súlyosság</h2>
+<ul>
+<li><strong>SEV0:</strong> aktív adat-/secret-szivárgás, admin takeover, hibás hivatalos domain tömeges kárral, user URL aktív fetch.</li>
+<li><strong>SEV1:</strong> tartós teljes kiesés, reputációs/szabályhiba sok hamis negatívval, költség-elszállás.</li>
+<li><strong>SEV2:</strong> részleges adapter/feature kiesés, korlátozott téves eredmény.</li>
+<li><strong>SEV3:</strong> kisebb hiba vagy dokumentációs eltérés.</li>
+</ul>
+<h2 id="altalanos-runbook">Általános runbook</h2>
+<ol>
+<li>észlelés és ticket; érzékeny adatot ne másoljunk bele;</li>
+<li>IC és scribe kijelölése, súlyosság/idővonal;</li>
+<li>containment: feature flag/adapter off, admin session revoke, read-only, ruleset rollback;</li>
+<li>bizonyíték: redaktált log snapshot, hash, chain of custody; jogi hold csak jóváhagyással;</li>
+<li>eradication/patch és peer review;</li>
+<li>recovery canaryval és fokozott monitorozással;</li>
+<li>értesítési döntés privacy/jogi szakértővel;</li>
+<li>5 munkanapon belüli blameless postmortem, owner/határidő.</li>
+</ol>
+<h2 id="specifikus-playbookok">Specifikus playbookok</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Incidens</th>
+<th>Azonnali lépés</th>
+<th>Helyreállítás</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>user URL hálózati fetch</td>
+<td>útvonal/worker leállítás, egress deny, logvizsgálat</td>
+<td>ok javítása, SSRF corpus, pentest</td>
+</tr>
+<tr>
+<td>API-key leak</td>
+<td>kulcs revoke/rotate, adapter off, provider értesítés</td>
+<td>usage/cost audit, secret path javítás</td>
+</tr>
+<tr>
+<td>személyes adat logban</td>
+<td>log ingestion stop, hozzáférés szűkítés, retention freeze jogi döntésig</td>
+<td>célzott törlés, NAIH/GDPR értékelés</td>
+</tr>
+<tr>
+<td>hamis negatív kampány</td>
+<td>ruleset hotfix vagy warning banner, evidence review</td>
+<td>corpus bővítés, kalibráció, érintett kommunikáció</td>
+</tr>
+<tr>
+<td>hamis pozitív hivatalos szervezetre</td>
+<td>érintett jel suspend, neutrális eredmény, kapcsolat</td>
+<td>kétforrásos review, helyesbítés, postmortem</td>
+</tr>
+<tr>
+<td>admin takeover</td>
+<td>account disable, session revoke, registry read-only, snapshot rollback</td>
+<td>MFA/reset/audit, insider scope</td>
+</tr>
+<tr>
+<td>provider outage</td>
+<td>circuit open, stale/partial jelzés</td>
+<td>fallback és SLA follow-up</td>
+</tr>
+<tr>
+<td>költség-DoS</td>
+<td>fizetős adapter off, limit szigorítás, challenge</td>
+<td>abuse signature/cache és quota review</td>
+</tr>
+</tbody></table></div>
+<h2 id="kommunikacio">Kommunikáció</h2>
+<p>Publikus első üzenet: mi érintett, mit tettünk, mit tegyen a felhasználó, mikor jön update; nem spekulál. Security/adatvédelmi részleteket csak annyira közöl, hogy ne növelje a kárt. Támogatók nem kapnak előbb érzékeny részletet, mint érintettek/hatóság.</p>
+<h2 id="hatosagi-es-erintetti-dontes">Hatósági és érintetti döntés</h2>
+<p>GDPR-kockázatos breach esetén lehetőség szerint 72 órán belüli NAIH-bejelentés; magas kockázatnál érintetti tájékoztatás vizsgálandó. NKI/rendőrség/provider/bejelentett szervezet bevonása esettípus szerint, jogi jóváhagyással. Hivatalos elérhetőségeket az incidenskor frissen kell ellenőrizni.</p>
+<h2 id="gyakorlat">Gyakorlat</h2>
+<p>Negyedévente tabletop: SSRF-regresszió, log-PII, hibás domain és provider outage váltva. Évente teljes restore + admin takeover gyakorlat. Akciók a <a href="24-risk-register.html">risk registerbe</a> kerülnek.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#sulyossag">Súlyosság</a></li><li><a href="#altalanos-runbook">Általános runbook</a></li><li><a href="#specifikus-playbookok">Specifikus playbookok</a></li><li><a href="#kommunikacio">Kommunikáció</a></li><li><a href="#hatosagi-es-erintetti-dontes">Hatósági és érintetti döntés</a></li><li><a href="#gyakorlat">Gyakorlat</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

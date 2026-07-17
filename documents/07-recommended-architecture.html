@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Ajánlott rendszerarchitektúra – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Ajánlott rendszerarchitektúra · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/07-recommended-architecture.md</span></div>
+<h1 id="ajanlott-rendszerarchitektura">Ajánlott rendszerarchitektúra</h1>
+<h2 id="magas-szintu-kep">Magas szintű kép</h2>
+<pre><code class="language-mermaid">flowchart TB
+  U[&quot;Böngésző&quot;] --&gt;|&quot;TLS; URL vagy üzenet&quot;| W[&quot;Web/BFF&quot;]
+  W --&gt; G[&quot;Input guard és redaktor&quot;]
+  G --&gt; E[&quot;Elemzési orchestrator&quot;]
+  E --&gt; R[&quot;Determinista szabálymotor&quot;]
+  R --&gt; D[(&quot;PostgreSQL: szabályok, szervezetek, audit&quot;)]
+  E --&gt; C[(&quot;TTL cache: normalizált kulcsok&quot;)]
+  E --&gt; Q[&quot;Worker/queue&quot;]
+  Q --&gt; A[&quot;Allowlistelt integrációs adapterek&quot;]
+  A --&gt; X[&quot;RDAP / reputációs API&quot;]
+  E --&gt; O[&quot;Redaktált telemetry&quot;]
+  E -. &quot;opcionális, anonimizált&quot; .-&gt; L[&quot;AI magyarázó adapter&quot;]
+  E --&gt; W
+  W --&gt; U
+</code></pre>
+<h2 id="komponensek">Komponensek</h2>
+<ul>
+<li><strong>Web/BFF:</strong> mobil-first UI, CSRF/CSP/security headers, request size limit; nincs API-kulcs a kliensben.</li>
+<li><strong>Input guard:</strong> UTF-8/Unicode normalizálás, hossz- és darabszámkorlát, URL-parse, secret/PII redakció.</li>
+<li><strong>Orchestrator:</strong> határidő, idempotencia, cache, részleges eredmény és circuit breaker.</li>
+<li><strong>Szabálymotor:</strong> tiszta függvények, verziózott szabályok, evidence deduplikáció.</li>
+<li><strong>Domain registry:</strong> szervezet, márka, hivatalos domain/aldomain, forrás, státusz, ellenőrzési idő.</li>
+<li><strong>Worker:</strong> csak előre konfigurált API-hostokra mehet ki; felhasználói hosthoz nincs socket/DNS/HTTP.</li>
+<li><strong>Admin:</strong> külön origin vagy route, kötelező MFA, RBAC, kétlépcsős jóváhagyás, append-only audit.</li>
+<li><strong>AI adapter:</strong> opcionális; strukturált, redaktált evidence-ből készít köznyelvi tervezetet, schema-validációval.</li>
+</ul>
+<h2 id="biztonsagi-invariansok">Biztonsági invariánsok</h2>
+<ol>
+<li>A felhasználói URL <strong>adat</strong>, nem HTTP-cél.</li>
+<li>DNS-feloldás csak RDAP/API adapter saját, statikus hostjaihoz történhet.</li>
+<li>A kliens soha nem kap secretet és nem közvetlenül hív fizetős API-t.</li>
+<li>A teljes üzenet nem kerül queue-ba, cache-be, logba vagy adatbázisba; csak request-élettartamú memóriában.</li>
+<li>Közösségi minta külön, explicit hozzájárulású folyamat és karantén.</li>
+</ol>
+<h2 id="fuggosegi-terkep">Függőségi térkép</h2>
+<p><code>UI → BFF → guard → orchestrator → {rules, registry, cache, adapters, optional AI}</code>. A szabálymotor nem függ hálózattól vagy UI-tól. Adapterek a belső <code>ExternalCheck</code> interfészt valósítják meg. Az admin ugyanazt a registry domainréteget használja, de külön jogosultsággal.</p>
+<h2 id="hibakezeles">Hibakezelés</h2>
+<ul>
+<li>parser hiba: nincs elemzés, közérthető javítási kérés;</li>
+<li>egy adapter timeout/429/5xx: circuit breaker, cache vagy „nem futott le” jelzés;</li>
+<li>DB read hiba: statikusan csomagolt utolsó jó ruleset/domain snapshot, magasabb bizonytalanság;</li>
+<li>AI hiba: determinisztikus sablon;</li>
+<li>költséglimit: fizetős adapter off, helyi szabályok tovább élnek;</li>
+<li>audit/DB write hiba adminnál: módosítás fail closed.</li>
+</ul>
+<h2 id="deploy-es-visszaallitas">Deploy és visszaállítás</h2>
+<p>Konténerizált web és worker, infrastructure-as-code, pinned image digest, migration előtt backup. Napi titkosított DB-mentés, visszaállítás negyedéves próbája; ruleset/domainadat export aláírva. Kezdeti cél: RPO 24 óra, RTO 4 óra, validáció után szigorítható.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#magas-szintu-kep">Magas szintű kép</a></li><li><a href="#komponensek">Komponensek</a></li><li><a href="#biztonsagi-invariansok">Biztonsági invariánsok</a></li><li><a href="#fuggosegi-terkep">Függőségi térkép</a></li><li><a href="#hibakezeles">Hibakezelés</a></li><li><a href="#deploy-es-visszaallitas">Deploy és visszaállítás</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

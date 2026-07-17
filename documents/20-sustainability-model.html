@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Fenntarthatósági modell – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Fenntarthatósági modell · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/20-sustainability-model.md</span></div>
+<h1 id="fenntarthatosagi-modell">Fenntarthatósági modell</h1>
+<h2 id="vedendo-alapelv">Védendő alapelv</h2>
+<p>A lakossági URL- és üzenetelemzés, az eredmény és a sürgősségi út ingyenes. Felhasználói adatot, egyedi mintát vagy személyhez köthető trendet nem értékesítünk. Szponzor nem módosíthat szabályt, súlyt vagy szervezeti státuszt.</p>
+<h2 id="beveteli-mix">Bevételi mix</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Forrás</th>
+<th>Előny</th>
+<th>Kockázat</th>
+<th>Guardrail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>egyszeri/havi lakossági támogatás</td>
+<td>függetlenség</td>
+<td>volatilis</td>
+<td>alacsony súrlódás, nincs dark pattern</td>
+</tr>
+<tr>
+<td>pályázat/nonprofit partner</td>
+<td>társadalmi cél</td>
+<td>admin, kötöttség</td>
+<td>max. 35% egy forrásból cél</td>
+</tr>
+<tr>
+<td>etikus cég/bank/telekom/futár</td>
+<td>skála és hitelesség</td>
+<td>befolyás látszata</td>
+<td>nyilvános szerződési elvek, technikai tűzfal</td>
+</tr>
+<tr>
+<td>önkormányzati/intézményi licenc</td>
+<td>stabil B2B</td>
+<td>support/feature creep</td>
+<td>külön SLA és tenant, lakossági core érintetlen</td>
+</tr>
+<tr>
+<td>vállalati oktatás</td>
+<td>magasabb margin</td>
+<td>kapacitás</td>
+<td>standard képzés, adat nélkül</td>
+</tr>
+<tr>
+<td>B2B API</td>
+<td>használatalapú</td>
+<td>abuse, SLA, költség</td>
+<td>későbbi külön termék és rate plan</td>
+</tr>
+<tr>
+<td>anonimizált trendriport</td>
+<td>közhaszon</td>
+<td>re-identifikáció</td>
+<td>minimum cellaméret, privacy review, nincs raw export</td>
+</tr>
+</tbody></table></div>
+<h2 id="fuggetlensegi-szabaly">Függetlenségi szabály</h2>
+<p>Szponzor neve csak támogatói oldalon; eredményoldalon nem. Minden scoring/domain változás auditált, szakmai ownerrel. Összbevétel egyetlen finanszírozótól cél szerint &lt;35%; ezt évente felülvizsgáljuk. Konfliktusnyilvántartás és éves transzparenciajelentés.</p>
+<h2 id="1-3-5-eves-forgatokonyvek">1/3/5 éves forgatókönyvek</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Időtáv / használat</th>
+<th>Alacsony</th>
+<th>Közepes</th>
+<th>Gyors növekedés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 év</td>
+<td>founder + támogatás, szűk MVP</td>
+<td>kampány + 2–3 partner, 1.5–2 FTE</td>
+<td>waitlist/throttle, dedikált ops/support</td>
+</tr>
+<tr>
+<td>3 év</td>
+<td>nonprofit side-project, szűk SLA</td>
+<td>vegyes recurring + képzés + intézményi pilot</td>
+<td>külön platform/analysis csapat, B2B API gate</td>
+</tr>
+<tr>
+<td>5 év</td>
+<td>fenntartó szervezet vagy összeolvadás</td>
+<td>stabil közhasznú szolgáltatás, 3–5 bevételi láb</td>
+<td>országos együttműködés, többnyelvűség csak audit után</td>
+</tr>
+</tbody></table></div>
+<p>Minden oszlophoz negyedéves driver modell: havi elemzés, cache miss, support ticket, moderációs minta, API-költség, FTE és tartalék hónap. „Gyors növekedés” nem automatikus siker: költség-DoS és minőségi drift miatt felvételi/funkciókapu kell.</p>
+<h2 id="penzugyi-egeszseg">Pénzügyi egészség</h2>
+<p>KPI: runway hónapok, recurring revenue arány, top donor koncentráció, cost/analysis, API burn, support cost/1000 elemzés, audit reserve. Minimum cél 6 havi működési tartalék a kampány utáni 12 hónap végére; ez mérnöki/üzleti cél, nem ígéret.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#vedendo-alapelv">Védendő alapelv</a></li><li><a href="#beveteli-mix">Bevételi mix</a></li><li><a href="#fuggetlensegi-szabaly">Függetlenségi szabály</a></li><li><a href="#1-3-5-eves-forgatokonyvek">1/3/5 éves forgatókönyvek</a></li><li><a href="#penzugyi-egeszseg">Pénzügyi egészség</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

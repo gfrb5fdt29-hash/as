@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Külső szolgáltatások és adatforrások – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Külső szolgáltatások és adatforrások · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/11-external-services.md</span></div>
+<h1 id="kulso-szolgaltatasok-es-adatforrasok">Külső szolgáltatások és adatforrások</h1>
+<p>Ellenőrzés dátuma: <strong>2026-07-17</strong>. Csak hivatalos oldalra támaszkodó konkrét állítás szerepel. A feltételeket szerződéskötés és indulás előtt újra kell ellenőrizni.</p>
+<h2 id="gepi-szolgaltatasok">Gépi szolgáltatások</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Forrás</th>
+<th>Bemenet / eredmény</th>
+<th>Díj, licenc, limit</th>
+<th>Privacy / rendelkezésre állás</th>
+<th>MVP-döntés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google Web Risk</td>
+<td>Lookup: teljes URI; Update: helyi hash-lista + hash megerősítés; threat match</td>
+<td><a href="https://cloud.google.com/web-risk/pricing">hivatalos ár</a>: Lookup <code>uris.search</code> 100 000 hívás/hó díjmentes, felette az oldalon jelzett usage ár; Update megerősítés lényegesen drágább; Submission sales</td>
+<td>teljes URI érzékeny lehet; szerződés/DPA vizsgálat. <a href="https://cloud.google.com/web-risk/sla">SLA</a> 99,9% SLO, feltételekkel</td>
+<td><strong>első számú jelölt</strong>, Lookup PoC; tokenes URL-t ne küldjünk</td>
+</tr>
+<tr>
+<td>Google Safe Browsing</td>
+<td>URL vagy hash prefix; Google veszélylisták</td>
+<td><a href="https://developers.google.com/safe-browsing/reference/Appropriate.Usage">csak nem kereskedelmi használat</a>, díjmentes; aktuális quota Console-ban</td>
+<td>attribution és óvatos warning-követelmény; hash mód privacy-barátabb</td>
+<td>csak akkor MVP, ha jogi személy és monetizáció biztosan belefér; különben Web Risk</td>
+</tr>
+<tr>
+<td>RDAP</td>
+<td>regisztrálható domain; regisztrációs események/státusz/registrar, változó mezők</td>
+<td>nyílt protokoll; registryenként rate limit/ToS eltérhet; <a href="https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml">IANA bootstrap</a></td>
+<td>domain kiszivárog az adott registrynek; hiányos/redacted válasz gyakori; SLA nincs egységesen</td>
+<td><strong>igen</strong>, domain-only, cache, backoff, forrásonkénti ToS-regiszter</td>
+</tr>
+<tr>
+<td>URLhaus</td>
+<td>URL/domain malware IOC és feed</td>
+<td><a href="https://urlhaus.abuse.ch/api/">Community API</a> auth-key, fair use; kereskedelmi/for-profit igényhez fizetős enhanced API kellhet</td>
+<td>malware-terjesztő URL-ekre fókuszál, <strong>nem phishing-lista</strong>; feed 5 percenként frissülhet</td>
+<td>csak kiegészítő malware-jel; licencdöntésig PoC/értékelés</td>
+</tr>
+<tr>
+<td>VirusTotal</td>
+<td>URL/domain report és több motor eredménye</td>
+<td><a href="https://docs.virustotal.com/v2.0/reference/public-vs-private-api">publikus API</a> dokumentáltan nem kereskedelmi, 4/perc és 500/nap; Premium/Enterprise ajánlatköteles</td>
+<td>teljes URL/adat közösségi vagy szolgáltatói adatbázisba kerülhet; URL-objektum submission/metaadatot tartalmaz</td>
+<td><strong>halasztás</strong>; csak enterprise szerződés + privacy review után, beküldés nélkül is tisztázandó</td>
+</tr>
+</tbody></table></div>
+<h3 id="megjegyzes-az-arakrol">Megjegyzés az árakról</h3>
+<p>A Web Risk fenti számai az ellenőrzés napján hivatalosan látható adatok. Sem ezt, sem más limitet nem szabad hosszú távú költségvetési garanciának tekinteni. Az MVP költségmodell változóként kezeli: <code>havi_elemzések × cache_miss × API_egységár</code>, külön dev/test/prod fogyasztással.</p>
+<h2 id="magyar-hivatalos-es-szervezeti-forrasok">Magyar hivatalos és szervezeti források</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Forráscsoport</th>
+<th>Mire jó</th>
+<th>Gépi API</th>
+<th>Korlát / folyamat</th>
+<th>MVP-döntés</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://kiberpajzs.hu/">KiberPajzs</a></td>
+<td>csalástípusok, aktuális figyelmeztetések, áldozatsegítés</td>
+<td>nyilvános API-t nem igazoltunk</td>
+<td>tartalmi forrás; átvétel licence és frissítése kézi</td>
+<td>kurált tudásforrás, nem real-time reputáció</td>
+</tr>
+<tr>
+<td><a href="https://nki.gov.hu/intezet/tartalom/incidens-bejelentes/">NKI incidensbejelentés</a></td>
+<td>incidens- és sérülékenység-bejelentés, riasztások</td>
+<td>publikus threat API-t nem igazoltunk</td>
+<td>csatornát ne automatizáljuk engedély nélkül</td>
+<td>sürgősségi link és kurált riasztásforrás</td>
+</tr>
+<tr>
+<td><a href="https://www.police.hu/hu/hirek-es-informaciok/bunmegelozes/internet-biztonsag/csalasok-az-online-terben">Police.hu</a></td>
+<td>bűnmegelőzés/feljelentési tájékoztatás</td>
+<td>nincs igazolt API</td>
+<td>nem reputációs feed</td>
+<td>teendőforrás</td>
+</tr>
+<tr>
+<td>MNB/bankok, pl. <a href="https://www.otpbank.hu/portal/hu/adathalaszat">OTP</a></td>
+<td>bank-specifikus csalásminta és károsulti teendő</td>
+<td>egységes API nincs</td>
+<td>csak saját hivatalos oldalukból, dátummal</td>
+<td>domain registry és teendősablon forrása</td>
+</tr>
+<tr>
+<td>futár/posta, pl. <a href="https://www.posta.hu/aktualitasok/adathalasz_levelet_es_smst_kuldenek_a_magyar_posta_neveben">Magyar Posta</a></td>
+<td>hivatalos értesítési szokások, csalási minták</td>
+<td>egységes API nincs</td>
+<td>szerzői jog és változásfigyelés</td>
+<td>kézzel igazolt szervezeti rekord</td>
+</tr>
+<tr>
+<td>telekom, pl. <a href="https://www.telekom.hu/rolunk/telekom_vilaga/biztonsagi_tartalmak/csalas/adathalaszat">Magyar Telekom</a></td>
+<td>csatorna- és domainminta</td>
+<td>egységes API nincs</td>
+<td>kézi verifikáció</td>
+<td>kézzel igazolt szervezeti rekord</td>
+</tr>
+<tr>
+<td>fogyasztóvédelem/NMHH</td>
+<td>panaszút és figyelmeztetés</td>
+<td>egységes API nincs</td>
+<td>joghatóság/esettípus szerint eltér</td>
+<td>linkelt segítség, nem pontozási feed</td>
+</tr>
+<tr>
+<td>saját registry</td>
+<td>hivatalos domain és forrás</td>
+<td>saját admin API</td>
+<td>kétlépcsős review, expiry, audit</td>
+<td><strong>kötelező elsődleges forrás</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="ajanlott-mvp-csomag">Ajánlott MVP-csomag</h2>
+<ol>
+<li>Saját kézzel igazolt registry.</li>
+<li>RDAP domain-only adapter.</li>
+<li>Google Web Risk Lookup pilot, ha DPA/ár/jogi felhasználás jóváhagyott; különben külső reputáció nélkül zárt béta.</li>
+<li>URLhaus csak malware-kiegészítésként, fair-use/kereskedelmi státusz tisztázása után.</li>
+<li>VirusTotal és AI-alapú külső böngészés nem MVP.</li>
+</ol>
+<h2 id="adapter-governance">Adapter governance</h2>
+<p>Minden adapterhez: owner, szerződés/ToS verzió, inputmezők, régió/transzfer, timeout, rate limit, cache TTL, SLA, költség, kill switch, fallback, tesztmock és negyedéves újraellenőrzés. A felhasználói eredmény jelzi a forrás nevét, frissességét és azt is, ha az ellenőrzés kimaradt.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#gepi-szolgaltatasok">Gépi szolgáltatások</a></li><li><a href="#magyar-hivatalos-es-szervezeti-forrasok">Magyar hivatalos és szervezeti források</a></li><li><a href="#ajanlott-mvp-csomag">Ajánlott MVP-csomag</a></li><li><a href="#adapter-governance">Adapter governance</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

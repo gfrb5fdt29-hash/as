@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Következő munkamenet átadás – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Következő munkamenet átadás · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/27-next-session-handoff.md</span></div>
+<h1 id="kovetkezo-munkamenet-atadas">Következő munkamenet átadás</h1>
+<p>Utolsó frissítés: 2026-07-17</p>
+<h2 id="aktualis-allapot">Aktuális állapot</h2>
+<p>A repository korábban üres volt. Elkészült a teljes tervezési és kutatási csomag; alkalmazáskód, dependency és demó nem készült. A legfontosabb döntés: moduláris TypeScript-monolit EU-régióban, külön web/worker processzel, PostgreSQL-lel és TTL cache-sel. Az MVP gyanús oldalt nem kér le, nem követ redirectet, nem futtat kódot és nem tölt le fájlt.</p>
+<h2 id="elkeszult-fajlok">Elkészült fájlok</h2>
+<ul>
+<li>gyökér: <code>README.md</code>, <code>PLAN.md</code>;</li>
+<li>termék: <code>docs/00</code>–<code>docs/05</code>;</li>
+<li>architektúra, adatfolyam, biztonság, privacy: <code>docs/06</code>–<code>docs/10</code>;</li>
+<li>külső források, registry, AI és teszt: <code>docs/11</code>–<code>docs/15</code>;</li>
+<li>UX, jog, crowdfunding, marketing, sustainability: <code>docs/16</code>–<code>docs/20</code>;</li>
+<li>roadmap, ops, incident, risk, review: <code>docs/21</code>–<code>docs/25</code>;</li>
+<li>döntések és handoff: <code>docs/26</code>, <code>docs/27</code>.</li>
+<li>tételes MVP utáni backlog: <code>docs/28</code>.</li>
+<li>verziózott sürgősségi teendőtartalom: <code>docs/29</code>.</li>
+</ul>
+<h2 id="elfogadott-tervezesi-dontesek">Elfogadott tervezési döntések</h2>
+<ol>
+<li>nincs user-URL fetch az MVP-ben; ez tesztelendő egress-invariáns;</li>
+<li>a „biztonságos” minősítés tiltott; négy óvatos kockázati szint;</li>
+<li>pontozás determinisztikus, családi plafonokkal és deduplikációval;</li>
+<li>teljes input memory-only; log/cache/provider payload redaktált/minimalizált;</li>
+<li>AI nem kritikus út, tool nélküli evidence-only magyarázó lehet;</li>
+<li>közösségi minta karantén, nem automatikus reputáció;</li>
+<li>saját kétlépcsős domainregistry az elsődleges szervezeti forrás;</li>
+<li>Web Risk az első reputációs PoC-jelölt, de DPA/jogi/privacy gate nélkül nincs éles hívás;</li>
+<li>VirusTotal public API és aktív weboldal-elemzés nem MVP;</li>
+<li>kampány csak működő, auditált demó és tételes 12 havi budget után.</li>
+</ol>
+<h2 id="nyitott-blokkolok">Nyitott blokkolók</h2>
+<p>Jogi személy/adatkezelő; nonprofit/kereskedelmi besorolás; hosting; reputációs provider és teljes-URI policy; második domain reviewer; közösségi/AI go-no-go; 4fund organizer; részletes költségmodell. Teljes lista: <a href="26-open-questions.html">open questions</a>.</p>
+<h2 id="amit-nem-kell-ujra-kutatni">Amit nem kell újra kutatni</h2>
+<p>A termékkoncepciót, MVP-scope-ot, két architektúra összehasonlítását, no-fetch security irányt, kezdeti scoring family-ket, adatfolyamot, AI-fallbacket, tesztadat pipeline-t, UX-alapelveket, kampányfázisokat és risk registert nem kell nulláról újragondolni. Változtatás csak ADR-rel és bizonyítékkal.</p>
+<h2 id="amit-ismet-ellenorizni-kell-indulas-elott">Amit ismét ellenőrizni kell indulás előtt</h2>
+<ul>
+<li>Google Web Risk/Safe Browsing ár, quota, ToS, attribution, DPA és SLA;</li>
+<li>URLhaus fair-use/kereskedelmi feltételek; VirusTotal licenc, ha újra felmerül;</li>
+<li>RDAP registry-specifikus rate limit/ToS és <code>.hu</code> gyakorlati coverage;</li>
+<li>4fund díj, KYC, célverifikáció, jogi személy, kifizetés és küszöbök;</li>
+<li>GDPR/NAIH, magyar kiber-, fogyasztóvédelmi, adó- és accessibility szabályok;</li>
+<li>minden hivatalos szervezet domainje, elérhetősége és forrásdátuma;</li>
+<li>konkrét hosting/monitoring/API/AI hivatalos ára.</li>
+</ul>
+<h2 id="ajanlott-kovetkezo-prompt">Ajánlott következő prompt</h2>
+<blockquote>
+<p>Olvasd el a repository <code>README.md</code>, <code>PLAN.md</code>, <code>docs/03-product-requirements.md</code>, <code>docs/04-mvp-scope.md</code>, <code>docs/07-recommended-architecture.md</code>, <code>docs/09-threat-model.md</code>, <code>docs/14-test-data-workflow.md</code>, <code>docs/21-development-roadmap.md</code>, <code>docs/25-critical-review.md</code> és <code>docs/27-next-session-handoff.md</code> fájljait. Készíts kizárólag technikai proof of conceptet egy TypeScript csomagként a biztonságos, hálózatmentes URL-elemzéshez. Legyen standard URL-parse, regisztrálható domain/public-suffix kezelés, IDN A-label/U-label, userinfo/port/IP/query-secret jelzés és kanonikus cache-kulcs. A felhasználói URL-re sem DNS-, sem HTTP-, sem más socket-kapcsolat nem történhet; ezt process-level egress teszttel és mockolt adapterrel bizonyítsd. Készíts legalább 1000 generált/edge-case property/fuzz tesztet és explicit SSRF-korpuszt loopback, private, link-local, IPv6 ULA és cloud metadata címekkel. Ne készíts UI-t, adatbázist, külső API-integrációt, AI-t vagy aktív fetch-et. Dokumentáld az ADR-eket, a teszteredményt és az ismert parser-korlátokat.</p>
+</blockquote>
+<h2 id="poc-elfogadasi-contract">PoC elfogadási contract</h2>
+<ul>
+<li>tiszta, determinisztikus API, hálózati függőség nélkül;</li>
+<li>sem nyers query secret, sem userinfo nem kerül snapshot/log outputba;</li>
+<li>Unicode/punycode és public-suffix edge set dokumentált;</li>
+<li>minden tiltott cím ugyanúgy parse-olható adatként, de soha nem kapcsolati célként;</li>
+<li>CI-ben unit/property/fuzz smoke, typecheck, lint, SCA/secret scan;</li>
+<li><code>ADR-001-url-parser-and-canonicalization.md</code> és <code>POC-RESULTS.md</code>.</li>
+</ul>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#aktualis-allapot">Aktuális állapot</a></li><li><a href="#elkeszult-fajlok">Elkészült fájlok</a></li><li><a href="#elfogadott-tervezesi-dontesek">Elfogadott tervezési döntések</a></li><li><a href="#nyitott-blokkolok">Nyitott blokkolók</a></li><li><a href="#amit-nem-kell-ujra-kutatni">Amit nem kell újra kutatni</a></li><li><a href="#amit-ismet-ellenorizni-kell-indulas-elott">Amit ismét ellenőrizni kell indulás előtt</a></li><li><a href="#ajanlott-kovetkezo-prompt">Ajánlott következő prompt</a></li><li><a href="#poc-elfogadasi-contract">PoC elfogadási contract</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

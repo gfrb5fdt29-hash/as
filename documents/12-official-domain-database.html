@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Hivatalos szervezet- és domainadatbázis – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Hivatalos szervezet- és domainadatbázis · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/12-official-domain-database.md</span></div>
+<h1 id="hivatalos-szervezet-es-domainadatbazis">Hivatalos szervezet- és domainadatbázis</h1>
+<h2 id="adatmodell">Adatmodell</h2>
+<pre><code class="language-text">Organization(id, legal_name, display_name, category, status)
+Brand(id, organization_id, name, normalized_name)
+Domain(id, organization_id, registrable_domain_ascii, unicode_display,
+       scope, allowed_subdomain_pattern, status, first_verified_at,
+       last_verified_at, expires_at)
+OfficialChannel(id, organization_id, type, value, source_url, verified_at)
+FraudPattern(id, organization_id, title, summary, source_url, observed_at)
+Evidence(id, entity_type, entity_id, source_url, source_type, captured_hash,
+         checked_by, checked_at, confidence)
+ChangeRequest(id, diff, proposer, reviewer, status, reason)
+AuditEvent(id, actor, action, target, before_hash, after_hash, timestamp)
+</code></pre>
+<p><code>scope</code>: apex-only, exact host, vagy szűk aldomain-minta. Wildcard (<code>*.example.hu</code>) csak dokumentált üzleti indokkal; DNS-delegált ügyfélaldomain nem automatikusan hivatalos.</p>
+<p>Az <code>OfficialChannel.type</code> többek között <code>website</code>, <code>security_page</code>, <code>support_page</code>, <code>phone</code>, <code>email</code>, <code>android_app_id</code> és <code>ios_app_id</code>; minden értékhez külön forrás és ellenőrzési dátum kell. Telefonszámot vagy app-azonosítót a scoring/AI nem találhat ki.</p>
+<h2 id="kezdeti-kategoriak-es-sorrend">Kezdeti kategóriák és sorrend</h2>
+<p>P0: bankok, állami/digitális ügyintézés, Magyar Posta és nagy futárok, telekom, országos közmű/energiaszolgáltatók, nagy piacterek. P1: biztosítók, fizetési szolgáltatók, közlekedés, egészségügy/gyógyszertár. P2: nagy webáruházak; objektív bekerülési kritériumot kell kialakítani, hogy ne legyen fizetett vagy önkényes előny.</p>
+<h2 id="elso-adatgyujtes">Első adatgyűjtés</h2>
+<ol>
+<li>Kategórialista és felelős kijelölése.</li>
+<li>Szervezet hivatalos jogi/kapcsolati oldalának azonosítása keresőből, majd külön begépelt domainen.</li>
+<li>Legalább két, egymástól érdemben független bizonyíték: jogi imprint/kapcsolat + szabályozói/cégnyilvántartási vagy szervezeti security oldal.</li>
+<li>DNS/TLS/RDAP csak kiegészítő; önmagában nem bizonyít hivatalosságot.</li>
+<li>Proposer rögzíti; másik reviewer hagyja jóvá.</li>
+<li>Exportált snapshot hash, verzió és release note.</li>
+</ol>
+<h2 id="ujraellenorzes">Újraellenőrzés</h2>
+<ul>
+<li>P0 rekord: 90 nap; P1: 180 nap; P2: 365 nap kezdeti maximum.</li>
+<li>Forrás- vagy TLS-változás, bejelentés, domain expiry/kivonás azonnali review-t indít.</li>
+<li>Lejárt rekord nem törlődik, hanem <code>stale</code>; kockázatcsökkentő jelként nem használható.</li>
+<li>Domain átruházás/lejárat esetén azonnali <code>suspended</code>, majd új bizonyíték.</li>
+</ul>
+<h2 id="helyesbites-es-vita">Helyesbítés és vita</h2>
+<p>Szervezet vagy felhasználó hiteles csatornán change requestet nyit. A kérés nem lép automatikusan életbe. Reputációt érintő vitánál a felhasználói megfogalmazás semleges, a rekord ideiglenesen felülvizsgálati státuszt kaphat, és minden döntéshez indok/forrás tartozik.</p>
+<h2 id="adminbiztonsag">Adminbiztonság</h2>
+<p>Phishing-resistant MFA, személyes fiókok, least privilege (<code>viewer</code>, <code>proposer</code>, <code>approver</code>, <code>security-admin</code>), proposer ≠ approver P0 rekordnál, külön admin origin, IP/device risk jel, immutable audit, heti audit-export. Vész-roll back az előző aláírt snapshotra.</p>
+<h2 id="minosegmutatok">Minőségmutatók</h2>
+<p>stale rekordok aránya, átlagos review-idő, visszavont változások, forráshiányos rekordok, szervezeti viták, két ellenőr közti eltérés. Cél: aktív P0 rekord 100%-ban kétforrásos és határidőn belül ellenőrzött.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#adatmodell">Adatmodell</a></li><li><a href="#kezdeti-kategoriak-es-sorrend">Kezdeti kategóriák és sorrend</a></li><li><a href="#elso-adatgyujtes">Első adatgyűjtés</a></li><li><a href="#ujraellenorzes">Újraellenőrzés</a></li><li><a href="#helyesbites-es-vita">Helyesbítés és vita</a></li><li><a href="#adminbiztonsag">Adminbiztonság</a></li><li><a href="#minosegmutatok">Minőségmutatók</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

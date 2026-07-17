@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Rendszerarchitektúra-alternatívák – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Rendszerarchitektúra-alternatívák · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/06-system-architecture-options.md</span></div>
+<h1 id="rendszerarchitektura-alternativak">Rendszerarchitektúra-alternatívák</h1>
+<h2 id="a-modularis-typescript-monolit">A – Moduláris TypeScript-monolit</h2>
+<p>Next.js web/BFF, külön TypeScript worker ugyanabból a monorepóból, PostgreSQL, rövid TTL-ű Valkey/Redis-kompatibilis cache, EU-régiós managed container/platform.</p>
+<h2 id="b-python-elemzo-szolgaltatas-statikus-web-frontend">B – Python elemző szolgáltatás + statikus/web frontend</h2>
+<p>Next.js vagy statikus frontend, FastAPI elemző API, Celery/RQ worker, PostgreSQL, Redis/Valkey, külön deployok.</p>
+<h2 id="c-edge-serverless-esemenylanc">C – Edge/serverless eseménylánc</h2>
+<p>Edge frontend és functionök, több managed KV/queue/adatbázis szolgáltatás. Ezt csak referenciaként értékeljük; az MVP-re nem ajánlott.</p>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Szempont</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fejlesztési sebesség 1–2 fővel</td>
+<td>magas</td>
+<td>közepes</td>
+<td>magas kezdetben</td>
+</tr>
+<tr>
+<td>Típusbiztonság végponttól végpontig</td>
+<td>erős</td>
+<td>szerződésgenerálás kell</td>
+<td>széttartó</td>
+</tr>
+<tr>
+<td>Magyar NLP-kísérletek</td>
+<td>megfelelő szabályokhoz</td>
+<td>legerősebb könyvtári ökoszisztéma</td>
+<td>korlátozott runtime</td>
+</tr>
+<tr>
+<td>Biztonsági határ</td>
+<td>modulokkal fegyelmet igényel</td>
+<td>tisztább process-határ</td>
+<td>sok provider-konfiguráció</td>
+</tr>
+<tr>
+<td>Induló/üzemeltetési költség</td>
+<td>alacsony-közepes</td>
+<td>közepes</td>
+<td>alacsony, majd változó</td>
+</tr>
+<tr>
+<td>Egy fejlesztő kezelhetősége</td>
+<td>jó</td>
+<td>közepes</td>
+<td>közepes</td>
+</tr>
+<tr>
+<td>Vendor lock-in</td>
+<td>alacsony, konténerrel</td>
+<td>alacsony</td>
+<td>magas</td>
+</tr>
+<tr>
+<td>EU-adatkezelés</td>
+<td>providerfüggő, választható</td>
+<td>providerfüggő, választható</td>
+<td>szolgáltatásonként eltérő</td>
+</tr>
+<tr>
+<td>B2B API később</td>
+<td>API-modul leválasztható</td>
+<td>eleve külön API</td>
+<td>gateway-függő</td>
+</tr>
+<tr>
+<td>Mentés/helyreállítás</td>
+<td>egy DB-központú</td>
+<td>több komponens</td>
+<td>több szolgáltató</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>egységes</td>
+<td>korreláció szükséges</td>
+<td>elosztott trace kell</td>
+</tr>
+<tr>
+<td>Skálázás</td>
+<td>web/worker külön méretezhető</td>
+<td>komponensenként</td>
+<td>automatikus, de kvótaérzékeny</td>
+</tr>
+</tbody></table></div>
+<h2 id="dontes">Döntés</h2>
+<p><strong>A alternatíva</strong> ajánlott, mert a szabálymotor és az adatmodellek nem igényelnek Python-specifikus ML-t az MVP-ben, miközben 1–2 fejlesztőnek kisebb a kognitív és üzemeltetési terhe. A worker külön processzként fut, így később Pythonra vagy külön szolgáltatásra cserélhető a publikus <code>AnalysisJob</code> szerződés megtartásával.</p>
+<h2 id="elutasitott-korai-dontesek">Elutasított korai döntések</h2>
+<ul>
+<li>mikroszervizek: túl sok deploy, secret és hálózati határ;</li>
+<li>edge-only: RDAP, egress-policy és kiszámítható timeout nehezebb;</li>
+<li>teljes Supabase/Vercel-specifikus coupling: gyors, de adatrezidencia, költség és lock-in döntés még nincs;</li>
+<li>Kubernetes: nincs MVP-szükséglet, aránytalan operáció.</li>
+</ul>
+<p>A konkrét szolgáltató kiválasztását adatfeldolgozói szerződés, EU-régió, egress, backup/restore és teljes költség alapján kell tenderálni; márkanevet nem rögzítünk architekturális követelményként.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#a-modularis-typescript-monolit">A – Moduláris TypeScript-monolit</a></li><li><a href="#b-python-elemzo-szolgaltatas-statikus-web-frontend">B – Python elemző szolgáltatás + statikus/web frontend</a></li><li><a href="#c-edge-serverless-esemenylanc">C – Edge/serverless eseménylánc</a></li><li><a href="#dontes">Döntés</a></li><li><a href="#elutasitott-korai-dontesek">Elutasított korai döntések</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

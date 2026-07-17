@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Mobil PWA – használat és publikálás – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Mobil PWA – használat és publikálás · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: MOBILE-PWA.md</span></div>
+<h1 id="mobil-pwa-hasznalat-es-publikalas">Mobil PWA – használat és publikálás</h1>
+<p>Az offline mobilcsomag a <code>pwa/</code> könyvtárban található. A csomag tartalmazza a közérthető bemutatót, a teljes projekt-dokumentáció mobilbarát HTML-változatát, a keresőt, az alkalmazásikont és az offline gyorsítótárat.</p>
+<h2 id="helyi-ellenorzes">Helyi ellenőrzés</h2>
+<p>A PWA-t HTTP-kiszolgálón keresztül kell megnyitni; közvetlen <code>file://</code> megnyitásnál a telepítés és a service worker nem működik.</p>
+<pre><code class="language-powershell">python -m http.server 8080 --directory pwa
+</code></pre>
+<p>Ezután: <code>http://localhost:8080/</code></p>
+<h2 id="tavoli-hasznalat">Távoli használat</h2>
+<p>A <code>pwa/</code> könyvtár teljes tartalmát változtatás nélkül kell feltölteni bármely HTTPS-képes statikus webtárhelyre. Fontos, hogy a fájlstruktúra megmaradjon.</p>
+<p>Az első online megnyitás után:</p>
+<ul>
+<li>Android: böngészőmenü → <strong>Alkalmazás telepítése</strong> vagy az oldalon a <strong>Telepítés</strong> gomb.</li>
+<li>iPhone/iPad: Megosztás → <strong>Főképernyőhöz adás</strong> → <strong>Megnyitás webalkalmazásként</strong>.</li>
+</ul>
+<p>Telepítés után a teljes dokumentáció és a kereső internet nélkül is használható. A külső webcímek természetesen csak aktív internetkapcsolattal nyílnak meg.</p>
+<h2 id="ujrageneralas">Újragenerálás</h2>
+<p>A projekt Markdown-dokumentumainak módosítása után a PWA HTML-oldalai és a gyorsítótár-lista újragenerálható:</p>
+<pre><code class="language-powershell">node tools/build-pwa.mjs
+</code></pre>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#helyi-ellenorzes">Helyi ellenőrzés</a></li><li><a href="#tavoli-hasznalat">Távoli használat</a></li><li><a href="#ujrageneralas">Újragenerálás</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

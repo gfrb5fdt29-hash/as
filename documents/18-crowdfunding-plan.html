@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="4fund-kampány és finanszírozási terv – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>4fund-kampány és finanszírozási terv · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/18-crowdfunding-plan.md</span></div>
+<h1 id="4fund-kampany-es-finanszirozasi-terv">4fund-kampány és finanszírozási terv</h1>
+<h2 id="kampanyigeret">Kampányígéret</h2>
+<p>„A magyar csalásellenőrző elkészítése és legalább 12 hónapos ingyenes lakossági működtetése.” Az ígéret csak G4-kapu után publikálható: működő, valódi demó; jogi/privacy/security review; tételes költségmodell.</p>
+<h2 id="kampany-elotti-workflow">Kampány előtti workflow</h2>
+<ol>
+<li><strong>Validáció (4–6 hét):</strong> 12+ interjú, landing page interest (érzékeny input nélkül), partnerszándékok, probléma- és üzenetteszt.</li>
+<li><strong>Bizonyíték (8–12 hét):</strong> zárt PoC/MVP, fagyasztott teszteredmény, 5–8 fős usability kör, demó kizárólag szintetikus adatokkal.</li>
+<li><strong>Due diligence (3–5 hét):</strong> jogi személy/adatkezelő, könyvelés/adó, 4fund onboarding/KYC és cél-dokumentáció; privacy/pentest scope.</li>
+<li><strong>Költségmodell (2 hét):</strong> alacsony/közepes/gyors növekedés, 12 havi cash flow, 20% tartalék.</li>
+<li><strong>Kampányanyag (3 hét):</strong> oldal, 60–90 s videó, felirat, FAQ, kockázatok, mérföldkövek, elszámolási sablon.</li>
+<li><strong>Prelaunch (2 hét):</strong> támogatói lista hozzájárulással, sajtó/partner briefing, incident és moderációs rota.</li>
+</ol>
+<h2 id="celosszeg-keplete">Célösszeg képlete</h2>
+<p><code>cél = fejlesztés + 12 havi működés + egyszeri audit/jog + kampány/kommunikáció + adó/könyvelés + 20% contingency − biztos, dokumentált társfinanszírozás</code>.</p>
+<p>Végleges célösszeg ebben a tervben szándékosan nincs. Minden tételhez: nettó/bruttó, pénznem, ÁFA/adó státusz, mennyiség, egységár, forrás URL/ajánlat, ellenőrzési dátum, havi/egyszeri, minimum/likely/worst, owner.</p>
+<h2 id="koltsegkategoriak">Költségkategóriák</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Csoport</th>
+<th>Tételek</th>
+<th>Költséghajtó</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>építés</td>
+<td>fejlesztés, termék, design, tartalom, QA</td>
+<td>embernap és scope</td>
+</tr>
+<tr>
+<td>infrastruktúra</td>
+<td>domain, email, web/worker, DB, cache, backup, egress</td>
+<td>forgalom és régió</td>
+</tr>
+<tr>
+<td>elemzés</td>
+<td>Web Risk/egyéb API, RDAP proxy/cache, opcionális AI</td>
+<td>cache miss és hívásszám</td>
+</tr>
+<tr>
+<td>bizalom</td>
+<td>pentest, privacy/jog, accessibility audit, biztosítás</td>
+<td>scope és ismétlés</td>
+</tr>
+<tr>
+<td>operáció</td>
+<td>monitoring/log, on-call, support, moderáció, adatgazda</td>
+<td>felhasználó/bejelentés</td>
+</tr>
+<tr>
+<td>kampány</td>
+<td>videó, kreatív, felirat, hirdetés, PR</td>
+<td>csatorna és gyártás</td>
+</tr>
+<tr>
+<td>admin</td>
+<td>könyvelés, bank/deviza, adó, számlázás</td>
+<td>jogi forma</td>
+</tr>
+<tr>
+<td>tartalék</td>
+<td>minimum 20% javaslat</td>
+<td>bizonytalanság</td>
+</tr>
+</tbody></table></div>
+<h2 id="kampanyoldal">Kampányoldal</h2>
+<p>Probléma és célcsoport → valódi demo → mit tud/nem tud → adatvédelem/biztonság → mérföldkövek → tételes budget → csapat/szakértők → 12 havi működés → kockázatok → transzparencia → támogatás. Ne legyen hamis sürgetés vagy 100%-os ígéret.</p>
+<h2 id="tamogatoi-kommunikacio">Támogatói kommunikáció</h2>
+<ul>
+<li>heti rövid update kampány alatt; havi beszámoló utána;</li>
+<li>bevétel, költés, forecast, mérföldkő, minőségi/security mutató összesítve;</li>
+<li>késés vagy scope-változás 5 munkanapon belüli magyarázata;</li>
+<li>incidensnél a <a href="23-incident-response.html">runbook</a>, nem improvizált marketing;</li>
+<li>támogatói email külön consenttel; donorlista nem nyilvános alapból.</li>
+</ul>
+<h2 id="merfoldkovek-es-felszabaditas">Mérföldkövek és felszabadítás</h2>
+<p>M0 jog/privacy; M1 URL PoC; M2 belső MVP; M3 audit és usability; M4 public beta; M5 stabil launch; M6 6 havi; M7 12 havi jelentés. Minden mérföldkőnek elfogadási kritériuma és költségkerete van.</p>
+<h2 id="4fund-kockazat">4fund kockázat</h2>
+<p>A platform <a href="https://4fund.com/costs">díj-</a> és <a href="https://4fund.com/terms">feltételoldalát</a> 2026-07-17-én ellenőriztük, de KYC, jogi személy, kifizetési kártya, célverifikáció, küszöbök és adózás kampány előtt újra ellenőrzendő. Minden számlát, ajánlatot, transfer proofot és beneficiary consentet rendszerezetten meg kell őrizni.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#kampanyigeret">Kampányígéret</a></li><li><a href="#kampany-elotti-workflow">Kampány előtti workflow</a></li><li><a href="#celosszeg-keplete">Célösszeg képlete</a></li><li><a href="#koltsegkategoriak">Költségkategóriák</a></li><li><a href="#kampanyoldal">Kampányoldal</a></li><li><a href="#tamogatoi-kommunikacio">Támogatói kommunikáció</a></li><li><a href="#merfoldkovek-es-felszabaditas">Mérföldkövek és felszabadítás</a></li><li><a href="#4fund-kockazat">4fund kockázat</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

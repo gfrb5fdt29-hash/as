@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Projektterv és munkamenet-állapot – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Projektterv és munkamenet-állapot · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: PLAN.md</span></div>
+<h1 id="projektterv-es-munkamenet-allapot">Projektterv és munkamenet-állapot</h1>
+<p>Utolsó frissítés: 2026-07-17</p>
+<h2 id="cel">Cél</h2>
+<p>Egy magyar, ingyenes lakossági csalásellenőrző szolgáltatás fejlesztésre kész tervének elkészítése. Ez a repository ebben a munkamenetben kizárólag kutatást és dokumentációt tartalmaz; alkalmazáskód nem készült.</p>
+<h2 id="dontesi-kapuk">Döntési kapuk</h2>
+<ol>
+<li><strong>G0 – probléma validált:</strong> legalább 12 célcsoport-interjú, köztük legalább 6 idősebb vagy alacsony digitális magabiztosságú résztvevő.</li>
+<li><strong>G1 – MVP jóváhagyva:</strong> a <a href="04-mvp-scope.html">scope</a>, <a href="07-recommended-architecture.html">architektúra</a>, <a href="10-data-protection.html">adatvédelem</a> és <a href="09-threat-model.html">fenyegetési modell</a> tulajdonosi jóváhagyása.</li>
+<li><strong>G2 – PoC elfogadva:</strong> URL-normalizálási és SSRF-biztonsági tesztcsomag átmegy; nincs hálózati fetch a felhasználói URL-re.</li>
+<li><strong>G3 – belső MVP:</strong> minőségi küszöbök és költségkorlátok teljesülnek.</li>
+<li><strong>G4 – nyilvános demó:</strong> jogi/privacy review, külső pentest, idősekkel végzett használhatósági teszt lezárva.</li>
+<li><strong>G5 – indulás:</strong> incidensügyelet, visszaállítás, költség-riasztás és támogatói kommunikáció működik.</li>
+</ol>
+<h2 id="munkamenet">Munkamenet</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Feladat</th>
+<th>Állapot</th>
+<th>Bizonyíték</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Specifikáció és üres repository felmérése</td>
+<td>kész</td>
+<td>teljes követelménylista feldolgozva</td>
+</tr>
+<tr>
+<td>Időérzékeny hivatalos forráskutatás</td>
+<td>kész</td>
+<td><a href="11-external-services.html">forrásmátrix</a>, ellenőrzés: 2026-07-17</td>
+</tr>
+<tr>
+<td>Termék-, műszaki, privacy-, security- és üzleti terv</td>
+<td>kész</td>
+<td><code>docs/00</code>–<code>docs/24</code>, valamint <code>docs/28</code>–<code>docs/29</code></td>
+</tr>
+<tr>
+<td>Kritikus önellenőrzés</td>
+<td>kész</td>
+<td><a href="25-critical-review.html">critical review</a></td>
+</tr>
+<tr>
+<td>Nyitott döntések és átadás</td>
+<td>kész</td>
+<td><a href="26-open-questions.html">open questions</a>, <a href="27-next-session-handoff.html">handoff</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="kovetkezo-vegrehajthato-munka">Következő végrehajtható munka</h2>
+<p>A következő munkamenet csak a <a href="27-next-session-handoff.html#aj%C3%A1nlott-k%C3%B6vetkez%C5%91-prompt">PoC acceptance contract</a> szerint készítsen technikai proof of conceptet: parser-korpusz, normalizálás, public-suffix kezelés, IDN/punycode jelzések és hálózati egress-tilalom. Külső API-integráció és UI még ne készüljön.</p>
+<h2 id="jelolesek">Jelölések</h2>
+<ul>
+<li><strong>Ellenőrzött tény:</strong> 2026-07-17-én hivatalos forrásból ellenőrizve és hivatkozva.</li>
+<li><strong>Mérnöki döntés/becslés:</strong> tervezési javaslat; validációt igényel.</li>
+<li><strong>Feltételezés:</strong> döntéshozói megerősítés szükséges.</li>
+<li><strong>Nyitott kérdés:</strong> <a href="26-open-questions.html">külön nyilvántartásban</a> szerepel.</li>
+</ul>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#cel">Cél</a></li><li><a href="#dontesi-kapuk">Döntési kapuk</a></li><li><a href="#munkamenet">Munkamenet</a></li><li><a href="#kovetkezo-vegrehajthato-munka">Következő végrehajtható munka</a></li><li><a href="#jelolesek">Jelölések</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

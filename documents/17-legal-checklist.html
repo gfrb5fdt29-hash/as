@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Jogi és felelősségi ellenőrzőlista – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Jogi és felelősségi ellenőrzőlista · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/17-legal-checklist.md</span></div>
+<h1 id="jogi-es-felelossegi-ellenorzolista">Jogi és felelősségi ellenőrzőlista</h1>
+<p>Nem jogi tanács. Minden „blokkoló” pontot magyar szakértőnek kell lezárnia a nyilvános indulás előtt.</p>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Téma</th>
+<th>Kérdés / szükséges artefaktum</th>
+<th>Szakértő</th>
+<th>Kapu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GDPR/Infotv.</td>
+<td>adatkezelő, cél, jogalap, LIA/DPIA, retention, jogok</td>
+<td>adatvédelmi szakértő + ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>adatfeldolgozó/transzfer</td>
+<td>DPA, subprocessor, EU-régió, SCC/adekvátság, törlés</td>
+<td>privacy/ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>profilozás/automatizálás</td>
+<td>GDPR 22 alkalmazhatósága, magyarázat, emberi review</td>
+<td>ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>cookie/analitika</td>
+<td>ePrivacy és magyar szabály, consent szükségessége</td>
+<td>ügyvéd</td>
+<td>blokkoló, ha nem cookieless</td>
+</tr>
+<tr>
+<td>feltételek</td>
+<td>szolgáltatás tárgya, korlátai, tilalmak, elérhetőség</td>
+<td>ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>felelősség</td>
+<td>hamis negatív/pozitív, közvetett kár, kötelező jogok</td>
+<td>ügyvéd + felelősségi/biztosítási szakértő</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>rágalmazás/jó hírnév</td>
+<td>címkék, vita és helyesbítés, evidence retention</td>
+<td>ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>DSA/tartalommoderáció</td>
+<td>közösségi minták platformjellege, notice/action</td>
+<td>ügyvéd</td>
+<td>közösségi funkció kapuja</td>
+</tr>
+<tr>
+<td>védjegy/logó</td>
+<td>nominative use, logóengedély, márkaoldal</td>
+<td>IP-ügyvéd</td>
+<td>logóhoz blokkoló</td>
+</tr>
+<tr>
+<td>API/adatbázis licenc</td>
+<td>kereskedelmi/nonprofit jog, cache, attribution, derived data</td>
+<td>tech-jogi ügyvéd</td>
+<td>adapterenként blokkoló</td>
+</tr>
+<tr>
+<td>fogyasztóvédelem</td>
+<td>megtévesztő állítás, ingyenesség, támogatói kommunikáció</td>
+<td>ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>adománygyűjtés</td>
+<td>szervező jogállása, 4fund feltétele, kedvezmények</td>
+<td>ügyvéd + könyvelő</td>
+<td>kampánykapu</td>
+</tr>
+<tr>
+<td>adó/számlázás</td>
+<td>adomány/bevétel, ÁFA, társasági/SZJA, bizonylat</td>
+<td>könyvelő/adótanácsadó</td>
+<td>kampánykapu</td>
+</tr>
+<tr>
+<td>AML/KYC</td>
+<td>platform és kedvezményezett dokumentumok</td>
+<td>ügyvéd/könyvelő</td>
+<td>kampánykapu</td>
+</tr>
+<tr>
+<td>incidens</td>
+<td>GDPR 33–34, hatósági/kiber bejelentések, evidence hold</td>
+<td>privacy + cyber + ügyvéd</td>
+<td>blokkoló</td>
+</tr>
+<tr>
+<td>NIS2/HU kiberjog</td>
+<td>szervezet/ágazat alapján hatályvizsgálat</td>
+<td>kiberjogi ügyvéd</td>
+<td>jogi személy után</td>
+</tr>
+<tr>
+<td>accessibility</td>
+<td>EAA/magyar átültetés alkalmazhatósága; nyilatkozat</td>
+<td>accessibility-jogi szakértő</td>
+<td>indulás előtt</td>
+</tr>
+<tr>
+<td>bizonyítékkezelés</td>
+<td>user report megőrzés, chain of custody, hatósági kérés</td>
+<td>ügyvéd + cyber</td>
+<td>közösségi funkció kapuja</td>
+</tr>
+<tr>
+<td>biztosítás</td>
+<td>cyber és szakmai felelősség fedezete/kizárásai</td>
+<td>biztosítási szakértő</td>
+<td>nyilvános indulás előtt</td>
+</tr>
+</tbody></table></div>
+<h2 id="kotelezo-jogi-szovegek">Kötelező jogi szövegek</h2>
+<p>Adatkezelési tájékoztató; cookie/analitika tájékoztató; ÁSZF; közösségi beküldési és hozzájárulási feltételek; accessibility statement; helyesbítési/panaszfolyamat; szponzorációs függetlenségi szabályzat; kampányfeltételek és elszámolási ígéret.</p>
+<h2 id="4fund-specifikus-ellenorzes">4fund specifikus ellenőrzés</h2>
+<p>A <a href="https://4fund.com/costs">4fund költségoldala</a> szerint az alap szolgáltatás, befizetés és kifizetés kötelező platformdíj nélkül használható, opcionális támogatással és fizetős prémium opciókkal. A <a href="https://4fund.com/terms">feltételek</a> szerint azonosítás, cél-ellenőrzés és dokumentumok szükségesek; a dokumentált ellenőrzési küszöbök és jogi személy onboarding 2026-07-17-i állapotát kampányindításkor újra kell ellenőrizni. Magyar adókövetkezményre a platform FAQ nem helyettesít könyvelőt.</p>
+<h2 id="hatosagi-segitsegi-hivatkozasok">Hatósági/segítségi hivatkozások</h2>
+<p><a href="https://www.naih.hu/adatvedelmi-incidensbejelento-rendszer">NAIH incidensbejelentés</a>, <a href="https://nki.gov.hu/intezet/tartalom/incidens-bejelentes/">NKI incidensbejelentés</a>, <a href="https://kiberpajzs.hu/bejelentes-aldozatsegites">KiberPajzs áldozatsegítés</a>. Elérhetőséget induláskor registryből és hivatalos oldalról kell frissíteni; AI nem generálhatja.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#kotelezo-jogi-szovegek">Kötelező jogi szövegek</a></li><li><a href="#4fund-specifikus-ellenorzes">4fund specifikus ellenőrzés</a></li><li><a href="#hatosagi-segitsegi-hivatkozasok">Hatósági/segítségi hivatkozások</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Csalásvédelem ikon</title>
+  <desc id="desc">Lekerekített zöld négyzetben fehér pajzs és ellenőrző jel.</desc>
+  <rect width="512" height="512" rx="112" fill="#176b5b"/>
+  <path d="M256 82c49 37 99 54 151 61v101c0 92-55 157-151 192-96-35-151-100-151-192V143c52-7 102-24 151-61Z" fill="#ffffff" opacity=".96"/>
+  <path d="m180 258 48 49 108-113" fill="none" stroke="#176b5b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Adatfolyam – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Adatfolyam · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/08-data-flow.md</span></div>
+<h1 id="adatfolyam">Adatfolyam</h1>
+<h2 id="folyamatabra">Folyamatábra</h2>
+<pre><code class="language-mermaid">flowchart LR
+  B[&quot;Böngésző: nyers URL/szöveg&quot;] --&gt;|&quot;TLS, max 20k karakter&quot;| M[&quot;Request-memória&quot;]
+  M --&gt; P[&quot;Parse + PII/secret redakció&quot;]
+  P --&gt; R[&quot;Helyi szabályok&quot;]
+  P --&gt;|&quot;regisztrálható domain&quot;| RD[&quot;RDAP adapter&quot;]
+  P --&gt;|&quot;csak jóváhagyott minimális URL/hash/domain&quot;| TI[&quot;Reputációs adapter&quot;]
+  R --&gt; E[&quot;Strukturált evidence&quot;]
+  RD --&gt; E
+  TI --&gt; E
+  E --&gt;|&quot;anonimizált opcionális payload&quot;| AI[&quot;AI adapter&quot;]
+  E --&gt; C[&quot;Cache: normalizált kulcs + eredmény + TTL&quot;]
+  E --&gt; L[&quot;Log: idő, státusz, szabályverzió, bucketelt metrika&quot;]
+  E --&gt; O[&quot;Böngésző: eredmény&quot;]
+  M --&gt;|&quot;request vége&quot;| X[&quot;Megsemmisítés&quot;]
+  S[&quot;Külön közösségi hozzájárulás&quot;] --&gt; Q[&quot;PII-redakció + karantén&quot;]
+  Q --&gt; H[&quot;Kézi review&quot;]
+  H --&gt; DB[(&quot;Tartós, anonimizált mintatár&quot;)]
+</code></pre>
+<h2 id="adatkeszlet-matrix">Adatkészlet-mátrix</h2>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Hely</th>
+<th>Adat</th>
+<th>Cél</th>
+<th>Megőrzés (kezdeti döntés)</th>
+<th>Tiltás</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>böngésző</td>
+<td>nyers URL/szöveg</td>
+<td>felhasználói input</td>
+<td>elküldésig</td>
+<td>localStorage alapból nincs</td>
+</tr>
+<tr>
+<td>szervermemória</td>
+<td>nyers input</td>
+<td>elemzés</td>
+<td>request + legfeljebb 60 s</td>
+<td>dump/debug body tilos</td>
+</tr>
+<tr>
+<td>RDAP</td>
+<td>regisztrálható domain</td>
+<td>kor/státusz</td>
+<td>provider szerint</td>
+<td>teljes path/query nem mehet</td>
+</tr>
+<tr>
+<td>reputációs API</td>
+<td>preferáltan hash-prefix/domain; csak szerződéssel teljes URL</td>
+<td>ismert találat</td>
+<td>provider szerint</td>
+<td>tokenes query alapból tilos</td>
+</tr>
+<tr>
+<td>cache</td>
+<td>HMAC-kulcs a tisztított, kanonikus erőforrásból; evidence</td>
+<td>deduplikáció/költség</td>
+<td>negatív 1–6 h, pozitív provider TTL; max 24 h kezdetben</td>
+<td>nyers szöveg/query nincs</td>
+</tr>
+<tr>
+<td>app log</td>
+<td>request-id, durva inputtípus/méret, check státusz, latency</td>
+<td>operáció/security</td>
+<td>30 nap, majd aggregátum 13 hónap</td>
+<td>URL, üzenet, PII, token nincs</td>
+</tr>
+<tr>
+<td>adatbázis</td>
+<td>ruleset, domain registry, audit</td>
+<td>termék működése</td>
+<td>aktív + 7 év audit-javaslat, jogi review</td>
+<td>beküldött nyers üzenet nincs</td>
+</tr>
+<tr>
+<td>közösségi karantén</td>
+<td>redaktált minta + consent proof</td>
+<td>kutatás/moderáció</td>
+<td>review 30 nap; elfogadott minta felülvizsgálatig</td>
+<td>külön consent nélkül semmi</td>
+</tr>
+</tbody></table></div>
+<p>Az időtartamok mérnöki javaslatok, a <a href="17-legal-checklist.html">jogi/privacy review</a> után véglegesítendők.</p>
+<h2 id="query-redakcio">Query-redakció</h2>
+<p>Alapértelmezés: minden query-érték <code>REDACTED</code>; csak allowlistelt, elemzési jelentőségű kulcsnév marad (pl. <code>redirect</code>, <code>login</code>, <code>payment</code>), érték nélkül. <code>token</code>, <code>code</code>, <code>key</code>, <code>auth</code>, <code>session</code>, <code>jwt</code>, <code>email</code>, <code>phone</code>, <code>account</code> és ismeretlen kulcsok értéke soha nem logolható vagy cache-elhető.</p>
+<h2 id="torles">Törlés</h2>
+<p>Automatikus TTL job naponta, törlési számlálóval; karanténból elutasított minta azonnal törlendő; backupból logikai törlés a retention végén, addig restore utáni re-delete lista. Érintetti kérelemhez csak a közösségi beküldés visszakereshető consent-ID-val; normál elemzéshez nincs személyhez rendelhető rekord.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#folyamatabra">Folyamatábra</a></li><li><a href="#adatkeszlet-matrix">Adatkészlet-mátrix</a></li><li><a href="#query-redakcio">Query-redakció</a></li><li><a href="#torles">Törlés</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>

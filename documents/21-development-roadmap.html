@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="hu" data-pwa-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Csalásvédelem">
+  <meta name="description" content="Fejlesztési roadmap – a Csalásvédelmi projekt offline dokumentációja.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../app.css">
+  <title>Fejlesztési roadmap · Csalásvédelmi projekt</title>
+</head>
+<body class="pwa-document">
+
+  <nav class="pwa-shell-bar" aria-label="Alkalmazásnavigáció">
+    <a class="pwa-brand" href="../index.html">
+      <img src="../icons/icon.svg" alt="">
+      <span>Csalásvédelem</span>
+    </a>
+    <span class="pwa-status" data-connectivity aria-live="polite">Kapcsolódás ellenőrzése…</span>
+    <div class="pwa-actions">
+      <a class="pwa-action pwa-action-secondary" href="../index.html">Bemutató</a>
+      <a class="pwa-action" href="../library.html">Keresés</a>
+      <button class="pwa-install" type="button" data-install>Telepítés</button>
+    </div>
+  </nav>
+  <noscript><p class="pwa-noscript">A dokumentum olvasható, de a kereséshez, telepítéshez és offline frissítéshez JavaScript szükséges.</p></noscript>
+  <div class="pwa-document-shell">
+    <main class="pwa-document-main" id="tartalom">
+      <div class="pwa-meta"><span>Offline dokumentum</span><span>Forrás: docs/21-development-roadmap.md</span></div>
+<h1 id="fejlesztesi-roadmap">Fejlesztési roadmap</h1>
+<p>A becslések 1 tapasztalt full-stack fejlesztő + részmunkaidős termék/adat felelős és külső specialisták mellett, naptári hetekben értendők; <strong>nem ajánlatok</strong>. Átfedés korlátozottan lehetséges.</p>
+<div class="pwa-table-wrap"><table>
+<thead>
+<tr>
+<th>Fázis</th>
+<th>Cél és kimenet</th>
+<th>Függőség / döntés</th>
+<th align="right">Munka</th>
+<th>Szakértelem</th>
+<th>Fő kockázat</th>
+<th>Kilépési feltétel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 Validáció</td>
+<td>interjúk, journey, mintatérkép, jogi scan</td>
+<td>célcsoport-hozzáférés</td>
+<td align="right">4–6 hét</td>
+<td>research, fraud, privacy</td>
+<td>rossz probléma</td>
+<td>G0</td>
+</tr>
+<tr>
+<td>1 Tervezés</td>
+<td>végleges scope, threat/data flow, schema, rule v1</td>
+<td>adatkezelő/üzleti modell</td>
+<td align="right">3–4 hét</td>
+<td>architecture, security, privacy</td>
+<td>scope creep</td>
+<td>G1</td>
+</tr>
+<tr>
+<td>2 PoC</td>
+<td>URL parser/IDN/public suffix, egress tiltás, RDAP mock</td>
+<td>tech stack</td>
+<td align="right">3–5 hét</td>
+<td>TS, AppSec, testing</td>
+<td>parser/SSRF</td>
+<td>G2</td>
+</tr>
+<tr>
+<td>3 Belső MVP</td>
+<td>UI, rules, registry, cache/limit, adapter mock/admin</td>
+<td>PoC és adatset</td>
+<td align="right">8–12 hét</td>
+<td>full-stack, UX, data</td>
+<td>alulbecslés</td>
+<td>funkcionális E2E</td>
+</tr>
+<tr>
+<td>4 Security/privacy</td>
+<td>pentest, DPIA/DPA, log review, restore</td>
+<td>stabil MVP</td>
+<td align="right">3–5 hét + javítás</td>
+<td>pentest, privacy, legal</td>
+<td>blokkoló hiba</td>
+<td>kritikus/magas 0</td>
+</tr>
+<tr>
+<td>5 User test</td>
+<td>laikus/idős/accessibility, calibration</td>
+<td>auditált build</td>
+<td align="right">3–4 hét</td>
+<td>UX research, accessibility</td>
+<td>félreértés</td>
+<td>UX/minőség kapu</td>
+</tr>
+<tr>
+<td>6 Kampánydemó</td>
+<td>public safe demo, video, budget, 12 hó ops</td>
+<td>G4, KYC/jogi</td>
+<td align="right">4–6 hét</td>
+<td>comms, finance, legal</td>
+<td>túlígérés</td>
+<td>kampány readiness</td>
+</tr>
+<tr>
+<td>7 Indulás</td>
+<td>canary, költségfigyelés, rota, feedback</td>
+<td>finanszírozás</td>
+<td align="right">2–4 hét, majd folyamatos</td>
+<td>SRE/support/comms</td>
+<td>terhelés/incidens</td>
+<td>stabil SLO 30 nap</td>
+</tr>
+</tbody></table></div>
+<p>Teljes becsült naptári idő: nagyjából 30–46 hét, függően a külső auditok és jogi döntések átfutásától. Két fejlesztő csökkentheti a naptári időt, de review/UX/audit nem feleződik.</p>
+<h2 id="fazisonkenti-kotelezo-dontesek">Fázisonkénti kötelező döntések</h2>
+<ul>
+<li>F0: valódi célcsoport, legfontosabb forgatókönyv.</li>
+<li>F1: jogi személy/adatkezelő, nonprofit/kereskedelmi besorolás, EU-hosting követelmény.</li>
+<li>F2: public suffix/IDN library, egress enforcement, RDAP használat.</li>
+<li>F3: reputációs provider szerződés és közösségi funkció go/no-go.</li>
+<li>F4: DPIA, retention, biztosítás és nyilvános disclaimer.</li>
+<li>F5: scoring küszöbök és microcopy.</li>
+<li>F6: végleges célösszeg és 4fund organizer/beneficiary.</li>
+<li>F7: SLO, on-call és public incident policy.</li>
+</ul>
+<h2 id="elso-technikai-poc">Első technikai PoC</h2>
+<p>1000+ URL edge-case corpuson tiszta, hálózatmentes normalizáló könyvtár: parse, registrable domain, A/U-label, port/userinfo/query redakció, typosquat input-reprezentáció. Process-level egress teszt bizonyítsa, hogy a user host felé DNS és socket sem történik. Ez előbb csökkenti a legnagyobb technikai kockázatot, mint bármely UI-demo.</p>
+<h2 id="mvp-utani-prioritas">MVP utáni prioritás</h2>
+<p>P1: e-mail header és screenshot <strong>offline</strong> elemzési design research. P2: share-sheet/PWA, közösségi trendek, B2B API. P3: sandbox, böngészőbővítmény, mobilapp, hívástámogatás. Minden új aktív fetch/fájl funkció új threat modelt, izolált infrastruktúrát, privacy/jogi reviewt és önálló költségkeretet igényel. A teljes tételes értékelés: <a href="28-post-mvp-backlog.html">MVP utáni backlog</a>.</p>
+
+    </main>
+    <aside class="pwa-toc" aria-label="Oldaltartalom"><strong>Ezen az oldalon</strong><ol><li><a href="#fazisonkenti-kotelezo-dontesek">Fázisonkénti kötelező döntések</a></li><li><a href="#elso-technikai-poc">Első technikai PoC</a></li><li><a href="#mvp-utani-prioritas">MVP utáni prioritás</a></li></ol></aside>
+  </div>
+
+  <dialog class="pwa-dialog" id="install-help">
+    <h2>Telepítés a telefonra</h2>
+    <p><strong>iPhone/iPad:</strong> nyisd meg a böngésző megosztás menüjét, válaszd a <em>Főképernyőhöz adás</em> lehetőséget, majd kapcsold be a <em>Megnyitás webalkalmazásként</em> opciót.</p>
+    <p><strong>Android:</strong> nyisd meg a böngésző menüjét, majd válaszd az <em>Alkalmazás telepítése</em> vagy a <em>Főképernyőhöz adás</em> lehetőséget.</p>
+    <menu><button type="button" data-close-dialog>Rendben</button></menu>
+  </dialog>
+  <script src="../app.js" defer></script>
+</body>
+</html>
